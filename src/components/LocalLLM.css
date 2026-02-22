@@ -1,0 +1,202 @@
+.local-llm {
+    padding: var(--space-24) 0;
+    background: var(--color-bg-deep);
+    position: relative;
+    overflow: hidden;
+}
+
+.local-llm::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(79, 125, 249, 0.06), transparent 70%);
+    pointer-events: none;
+}
+
+.local-llm__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: center;
+}
+
+/* Visual */
+.server-diagram {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-12) 0;
+}
+
+.server-diagram__shield {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 4s ease-in-out infinite;
+}
+
+.server-diagram__chip {
+    position: absolute;
+    color: var(--color-primary-light);
+}
+
+.server-diagram__ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(79, 125, 249, 0.1);
+}
+
+.server-diagram__ring--1 {
+    width: 180px;
+    height: 180px;
+    animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.server-diagram__ring--2 {
+    width: 260px;
+    height: 260px;
+    border-color: rgba(124, 58, 237, 0.06);
+    animation: pulseGlow 4s ease-in-out 1s infinite;
+}
+
+.server-diagram__labels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-12);
+}
+
+.server-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.server-label__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.server-label__dot--purple {
+    background: var(--color-accent);
+}
+
+.server-label__dot--green {
+    background: var(--color-success);
+}
+
+/* Text */
+.local-llm__text .badge {
+    margin-bottom: var(--space-4);
+}
+
+.local-llm__title {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin-bottom: var(--space-6);
+}
+
+.local-llm__desc {
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+    line-height: 1.8;
+    margin-bottom: var(--space-8);
+}
+
+.local-llm__desc strong {
+    color: var(--color-text-white);
+}
+
+/* Features */
+.local-llm__features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.feature-item__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-success);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.feature-item__content {
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-item__content strong {
+    font-size: var(--text-sm);
+    color: var(--color-text-white);
+}
+
+.feature-item__content span {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+/* Callout */
+.local-llm__callout {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    border-color: rgba(79, 125, 249, 0.15) !important;
+}
+
+.local-llm__callout-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.local-llm__callout p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+}
+
+.local-llm__callout strong {
+    color: var(--color-text-white);
+}
+
+@media (max-width: 768px) {
+    .local-llm {
+        padding: var(--space-16) 0;
+    }
+
+    .local-llm__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-10);
+    }
+
+    .server-diagram {
+        order: -1;
+        padding: var(--space-8) 0;
+    }
+}
