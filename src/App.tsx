@@ -1,27 +1,22 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { Services } from './components/Services';
-import { VoiceAIInfographic } from './components/VoiceAIInfographic';
-import { LocalLLM } from './components/LocalLLM';
-import { WhyUs } from './components/WhyUs';
-import { LeadFunnel } from './components/LeadFunnel';
 import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+import { LocalPage } from './pages/LocalPage';
+import { PricingPage } from './pages/PricingPage';
 
 function App() {
-  return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Services />
-        <VoiceAIInfographic />
-        <LocalLLM />
-        <WhyUs />
-        <LeadFunnel />
-      </main>
-      <Footer />
-    </>
-  );
+    return (
+        <BrowserRouter>
+            <Navbar />
+            <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/local" element={<LocalPage />} />
+                <Route path="/pricing" element={<PricingPage />} />
+            </Routes>
+            <Footer />
+        </BrowserRouter>
+    );
 }
 
 export default App;
