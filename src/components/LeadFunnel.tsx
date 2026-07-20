@@ -21,11 +21,12 @@ const INITIAL_STATE: FormData = {
     notes: '',
 };
 
+type SubmitStatus = 'idle' | 'submitting' | 'done' | 'error';
+
 export const LeadFunnel = () => {
     const [step, setStep] = useState(1);
     const [formData, setFormData] = useState<FormData>(INITIAL_STATE);
-    const [submitted, setSubmitted] = useState(false);
-    const [submitting, setSubmitting] = useState(false);
+    const [status, setStatus] = useState<SubmitStatus>('idle');
 
     const update = (field: keyof FormData, value: string) => {
         setFormData((prev) => ({ ...prev, [field]: value }));
@@ -45,54 +46,29 @@ export const LeadFunnel = () => {
     };
 
     const handleSubmit = async () => {
-        setSubmitting(true);
+        setStatus('submitting');
         try {
-            // Attempt to POST to RenaissanceCRM API
-            const apiBase = import.meta.env.VITE_CRM_API_URL || '';
-
-            if (apiBase) {
-                const contactRes = await fetch(`${apiBase}/api/contacts/`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        first_name: formData.firstName,
-                        last_name: formData.lastName,
-                        email: formData.email,
-                        company: formData.company,
-                        status: 'Lead',
-                        source: 'Website Funnel',
-                    }),
-                });
-
-                if (contactRes.ok) {
-                    const contact = await contactRes.json();
-                    await fetch(`${apiBase}/api/deals/`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            title: `Website Lead: ${formData.company} - ${formData.interest}`,
-                            value: 0,
-                            status: 'New',
-                            contact_id: contact.id,
-                            expected_close_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-                            notes: `Industry: ${formData.industry}\nInterest: ${formData.interest}\nDetails: ${formData.notes}`,
-                        }),
-                    });
-                }
-            }
-
-            // Log for development
-            console.log('Lead submitted:', formData);
-            setSubmitted(true);
-        } catch (err) {
-            console.log('CRM API not available, lead captured locally:', formData);
-            setSubmitted(true);
-        } finally {
-            setSubmitting(false);
+            const res = await fetch('/api/lead-intake', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    first_name: formData.firstName,
+                    last_name: formData.lastName,
+                    email: formData.email,
+                    company: formData.company,
+                    industry: formData.industry,
+                    interest: formData.interest,
+                    notes: formData.notes,
+                    form_variant: 'main',
+                }),
+            });
+            setStatus(res.ok ? 'done' : 'error');
+        } catch {
+            setStatus('error');
         }
     };
 
-    if (submitted) {
+    if (status === 'done') {
         return (
             <section id="funnel" className="funnel">
                 <div className="container">
@@ -319,9 +295,9 @@ export const LeadFunnel = () => {
                             <button
                                 className="btn btn-primary btn-lg"
                                 onClick={handleSubmit}
-                                disabled={!canProceed() || submitting}
+                                disabled={!canProceed() || status === 'submitting'}
                             >
-                                {submitting ? (
+                                {status === 'submitting' ? (
                                     <>
                                         <span className="funnel__spinner" />
                                         Submitting...
@@ -338,6 +314,14 @@ export const LeadFunnel = () => {
                             </button>
                         )}
                     </div>
+
+                    {status === 'error' && (
+                        <p className="funnel__error" role="alert">
+                            Something went wrong on our end. Please email{' '}
+                            <a href="mailto:teakesdev@gmail.com">teakesdev@gmail.com</a> directly —
+                            we answer fast.
+                        </p>
+                    )}
                 </div>
             </div>
         </section>

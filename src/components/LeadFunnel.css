@@ -365,3 +365,4 @@
         gap: var(--space-8);
     }
 }
+.funnel__error { margin-top: 1rem; color: #f87171; text-align: center; }
