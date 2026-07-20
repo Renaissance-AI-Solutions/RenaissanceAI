@@ -3,6 +3,7 @@ import { Services } from '../components/Services';
 import { VoiceAIInfographic } from '../components/VoiceAIInfographic';
 import { LocalLLM } from '../components/LocalLLM';
 import { WhyUs } from '../components/WhyUs';
+import { Testimonials } from '../components/Testimonials';
 import { LeadFunnel } from '../components/LeadFunnel';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -18,6 +19,7 @@ export function HomePage() {
             <VoiceAIInfographic />
             <LocalLLM />
             <WhyUs />
+            <Testimonials />
             <LeadFunnel />
         </main>
     );
