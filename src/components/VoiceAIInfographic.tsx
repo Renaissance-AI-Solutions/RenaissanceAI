@@ -186,7 +186,7 @@ export const VoiceAIInfographic = () => {
                                 <div className="metric__icon">🛡️</div>
                                 <div className="metric__content">
                                     <span className="metric__label">Data Privacy</span>
-                                    <span className="metric__value metric__value--new">100% Local — HIPAA</span>
+                                    <span className="metric__value metric__value--new">100% Local — HIPAA-Ready</span>
                                     <span className="metric__note">Zero data leaves your premises</span>
                                 </div>
                             </div>
@@ -211,8 +211,7 @@ export const VoiceAIInfographic = () => {
                             <p className="savings-card__desc">
                                 Because our Voice AI solutions run <strong>locally on Apple Silicon</strong>,
                                 your patients' or clients' sensitive data never leaves your building.
-                                Full HIPAA compliance out of the box — no legal liability from
-                                third-party cloud providers.
+                                Engineered for HIPAA compliance — your data never leaves your building.
                             </p>
                         </div>
                     </div>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Services.css';
 
 const services = [
@@ -59,8 +60,22 @@ const services = [
         ),
         title: 'Voice AI Agents',
         description:
-            'Deploy intelligent voice assistants that speak naturally, process context, and handle calls 24/7. Secured on local hardware for full compliance.',
+            'Deploy intelligent voice assistants that speak naturally, process context, and handle calls 24/7. Secured on local hardware — nothing leaves your premises.',
         tag: '24/7',
+    },
+    {
+        icon: (
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 9l1-5h16l1 5" />
+                <path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9" />
+                <path d="M9 21v-6h6v6" />
+            </svg>
+        ),
+        title: 'Websites & Local Business',
+        description:
+            'Mississippi small business? We build your website free — you just host it with us. Google presence, bookings, and an AI receptionist that answers when you can\'t.',
+        tag: 'Local Business',
+        link: '/local',
     },
 ];
 
@@ -74,21 +89,32 @@ export const Services = () => {
                         Solutions That <span className="gradient-text">Transform</span> Your Business
                     </h2>
                     <p className="services__desc">
-                        From custom CRMs to HIPAA-compliant AI — every solution is engineered
+                        From custom CRMs to HIPAA-ready local AI — every solution is engineered
                         for your specific workflows, not off-the-shelf.
                     </p>
                 </div>
 
                 <div className="services__grid">
-                    {services.map((s, i) => (
-                        <div key={i} className="service-card" style={{ animationDelay: `${i * 0.1}s` }}>
-                            <div className="service-card__icon">{s.icon}</div>
-                            <span className="service-card__tag">{s.tag}</span>
-                            <h3 className="service-card__title">{s.title}</h3>
-                            <p className="service-card__desc">{s.description}</p>
-                            <div className="service-card__shine" />
-                        </div>
-                    ))}
+                    {services.map((s, i) => {
+                        const body = (
+                            <>
+                                <div className="service-card__icon">{s.icon}</div>
+                                <span className="service-card__tag">{s.tag}</span>
+                                <h3 className="service-card__title">{s.title}</h3>
+                                <p className="service-card__desc">{s.description}</p>
+                                <div className="service-card__shine" />
+                            </>
+                        );
+                        return 'link' in s && s.link ? (
+                            <Link key={i} to={s.link} className="service-card" style={{ animationDelay: `${i * 0.1}s`, textDecoration: 'none', color: 'inherit' }}>
+                                {body}
+                            </Link>
+                        ) : (
+                            <div key={i} className="service-card" style={{ animationDelay: `${i * 0.1}s` }}>
+                                {body}
+                            </div>
+                        );
+                    })}
                 </div>
             </div>
         </section>

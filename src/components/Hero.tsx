@@ -37,7 +37,7 @@ export const Hero = () => {
                 <p className="hero__subtitle">
                     Bespoke AI Automation and Custom Software Solutions built for industries
                     where <strong>precision and privacy</strong> matter. From intelligent workflows
-                    to <strong>HIPAA-compliant local LLMs</strong> powered by Apple&nbsp;Silicon.
+                    to <strong>local LLMs engineered for HIPAA compliance</strong> powered by Apple&nbsp;Silicon.
                 </p>
 
                 <div className="hero__actions">
@@ -68,7 +68,7 @@ export const Hero = () => {
                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                         </svg>
-                        <span>HIPAA Compliant</span>
+                        <span>HIPAA-Ready</span>
                     </div>
                     <div className="hero__trust-item">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

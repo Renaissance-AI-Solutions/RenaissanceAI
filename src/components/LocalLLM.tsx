@@ -54,7 +54,7 @@ export const LocalLLM = () => {
                     </div>
 
                     <div className="local-llm__text">
-                        <span className="badge">HIPAA Compliant</span>
+                        <span className="badge">HIPAA-Ready</span>
                         <h2 className="local-llm__title">
                             The Power of AI.{' '}
                             <span className="gradient-text">Zero Data Exfiltration.</span>
@@ -74,8 +74,8 @@ export const LocalLLM = () => {
                                     </svg>
                                 </div>
                                 <div className="feature-item__content">
-                                    <strong>Complete HIPAA Compliance</strong>
-                                    <span>Out-of-the-box — no legal liability from cloud providers</span>
+                                    <strong>Built for HIPAA Compliance</strong>
+                                    <span>Local-first architecture that supports your compliance program</span>
                                 </div>
                             </div>
 

@@ -195,6 +195,7 @@ export const LeadFunnel = () => {
                                         <option value="finance">Finance / Insurance</option>
                                         <option value="legal">Legal</option>
                                         <option value="real_estate">Real Estate</option>
+                                        <option value="local_business">Local / Small Business</option>
                                         <option value="other">Other Business</option>
                                     </select>
                                 </div>
@@ -209,9 +210,10 @@ export const LeadFunnel = () => {
                             <div className="funnel__options">
                                 {[
                                     { value: 'voice_ai', icon: '🎙️', label: '24/7 Voice AI Receptionist', desc: 'Automated calls, scheduling, & patient intake' },
-                                    { value: 'local_llm', icon: '🔒', label: 'HIPAA-Compliant Local LLM', desc: 'On-premises AI via Apple Silicon RDMA' },
+                                    { value: 'local_llm', icon: '🔒', label: 'HIPAA-Ready Local LLM', desc: 'On-premises AI via Apple Silicon RDMA' },
                                     { value: 'custom_software', icon: '💻', label: 'Custom Software / CRM Build', desc: 'Tailored business applications & databases' },
                                     { value: 'automation', icon: '⚡', label: 'n8n Workflow Automation', desc: 'Connect tools into automated data pipelines' },
+                                    { value: 'local_website', icon: '🏪', label: 'Website & Local Presence', desc: 'Free website build, hosting, Google Business & reviews' },
                                 ].map((opt) => (
                                     <label
                                         key={opt.value}

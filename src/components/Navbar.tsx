@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -12,8 +15,13 @@ export const Navbar = () => {
   }, []);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setMobileOpen(false);
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 150);
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -43,6 +51,8 @@ export const Navbar = () => {
           <button className="navbar__link" onClick={() => scrollTo('voice-ai')}>Voice AI</button>
           <button className="navbar__link" onClick={() => scrollTo('local-llm')}>Local LLM</button>
           <button className="navbar__link" onClick={() => scrollTo('why-us')}>Why Us</button>
+          <Link className="navbar__link" to="/local" onClick={() => setMobileOpen(false)}>Local Business</Link>
+          <Link className="navbar__link" to="/pricing" onClick={() => setMobileOpen(false)}>Pricing</Link>
           <button className="navbar__link btn btn-primary navbar__cta" onClick={() => scrollTo('funnel')}>
             Get Started
           </button>
