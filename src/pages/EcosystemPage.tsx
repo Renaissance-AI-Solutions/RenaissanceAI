@@ -118,14 +118,14 @@ export function EcosystemPage() {
       {/* ---------- PROJECT CHAPTERS ---------- */}
       <section className="eco-projects" id="projects">
         {/* Corpus — establishing an organization */}
-        <ChapterHead n="III" title="Corpus" />
+        <ChapterHead n="I" title="Corpus" />
         <ImageCard
           num="corpus"
           name="CORPUS"
           tagline="Legal infrastructure for AI agents."
           desc="Formation, legal knowledge, and compliance workflows."
-          img="/projects/corpus/map-wordmark.png"
-          alt="CORPUS gold wordmark over an antique map of the United States"
+          img="/projects/corpus/phrase.png"
+          alt="CORPUS gold column-letter wordmark: The law, open. The work, done."
           href="https://corpuslaw.us"
           external
           status="live"
@@ -150,7 +150,7 @@ export function EcosystemPage() {
         <div style={{ height: 'var(--space-16)' }} />
 
         {/* Launch / discovery — discovering tools */}
-        <ChapterHead n="I" title="Launch · Discovery" />
+        <ChapterHead n="III" title="Launch · Discovery" />
         <article className="eco-card">
           <Status s="soon" />
           <div className="eco-card__typeplate eco-type--launch">

@@ -26,7 +26,7 @@ export const Footer = () => {
                             </p>
                         ) : (
                             <p className="footer__tagline">
-                                Bespoke AI Automation &amp; Custom Software for industries
+                                Bespoke AI Automation & Custom Software for industries
                                 where precision and privacy matter.
                             </p>
                         )}
@@ -72,9 +72,21 @@ export const Footer = () => {
                         ) : (
                             <p>Ready to transform your workflows?</p>
                         )}
-                        <Link to="/solutions" className="btn btn-primary" style={{ display: 'inline-block' }}>
-                            {isEcoHome ? 'Visit Renaissance AI Solutions' : 'Request a Free Audit'}
-                        </Link>
+                        {isEcoHome ? (
+                            <Link to="/solutions" className="btn btn-primary" style={{ display: 'inline-block' }}>
+                                Visit Renaissance AI Solutions
+                            </Link>
+                        ) : (
+                            <button className="btn btn-primary" onClick={() => {
+                                if (location.pathname !== '/solutions') {
+                                    window.location.assign('/solutions#funnel');
+                                    return;
+                                }
+                                scrollTo('funnel');
+                            }}>
+                                Request a Free Audit
+                            </button>
+                        )}
                     </div>
                 </div>
 

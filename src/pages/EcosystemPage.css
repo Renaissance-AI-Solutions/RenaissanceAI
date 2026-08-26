@@ -129,7 +129,9 @@
 .eco-chapter-num {
   font-family: 'Cinzel', serif;
   font-size: 0.9rem;
-  color: var(--parchment-dim);
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  opacity: 0.7;
 }
 
 /* ---------- cards ---------- */

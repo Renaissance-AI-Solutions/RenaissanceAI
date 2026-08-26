@@ -38,6 +38,13 @@ export const Navbar = () => {
 
   const scrollToId = (id: string) => {
     setMobileOpen(false);
+    if (location.pathname !== '/solutions') {
+      navigate('/solutions');
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+      return;
+    }
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -49,8 +56,8 @@ export const Navbar = () => {
             <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="navbar__logo-icon">
               <defs>
                 <linearGradient id={isEcoHome ? 'logoGradGold' : 'logoGrad'} x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#d6b26e" />
-                  <stop offset="100%" stopColor="#b3714a" />
+                  <stop offset="0%" stopColor={isEcoHome ? '#d6b26e' : '#4f7df9'} />
+                  <stop offset="100%" stopColor={isEcoHome ? '#b3714a' : '#7c3aed'} />
                 </linearGradient>
               </defs>
               <circle cx="18" cy="18" r="17" stroke={`url(#${isEcoHome ? 'logoGradGold' : 'logoGrad'})`} strokeWidth="2" fill="none" />
