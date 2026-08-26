@@ -78,6 +78,24 @@ export const Navbar = () => {
                 {l.label}
               </a>
             ))}
+            <a
+              className="navbar__link"
+              href="https://www.youtube.com/@TheAIRenaissance"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+            >
+              YouTube
+            </a>
+            <a
+              className="navbar__link"
+              href="https://x.com/AnAIRenaissance"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+            >
+              X
+            </a>
             <Link
               className="navbar__link btn btn-primary navbar__cta"
               to="/solutions"

@@ -44,6 +44,8 @@ export const Footer = () => {
                                 <h4>Ecosystem</h4>
                                 <a href="#projects">Projects</a>
                                 <a href="#studio">Studio</a>
+                                <a href="https://www.youtube.com/@TheAIRenaissance" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                                <a href="https://x.com/AnAIRenaissance" target="_blank" rel="noopener noreferrer">X ↗</a>
                             </div>
                         </>
                     ) : (
@@ -60,6 +62,8 @@ export const Footer = () => {
                                 <button onClick={() => scrollTo('why-us')}>About Us</button>
                                 <button onClick={() => scrollTo('funnel')}>Contact</button>
                                 <Link to="/">The AI Renaissance (home)</Link>
+                                <a href="https://www.youtube.com/@TheAIRenaissance" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                                <a href="https://x.com/AnAIRenaissance" target="_blank" rel="noopener noreferrer">X ↗</a>
                                 <a href="https://renaissanceai.solutions">renaissanceai.solutions</a>
                             </div>
                         </>
@@ -93,6 +97,8 @@ export const Footer = () => {
                 <div className="footer__bottom">
                     <p>&copy; {new Date().getFullYear()} Renaissance AI. All rights reserved.</p>
                     <div className="footer__bottom-links">
+                        <a href="https://www.youtube.com/@TheAIRenaissance" target="_blank" rel="noopener noreferrer">youtube.com/@TheAIRenaissance</a>
+                        <a href="https://x.com/AnAIRenaissance" target="_blank" rel="noopener noreferrer">x.com/AnAIRenaissance</a>
                         <span>Built with precision in the USA</span>
                     </div>
                 </div>

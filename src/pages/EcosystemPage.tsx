@@ -97,6 +97,24 @@ export function EcosystemPage() {
           below is a piece of the next software economy — built independently,
           released when it is ready.
         </aside>
+        <div className="eco-cta-row">
+          <a
+            className="eco-btn eco-btn--ghost"
+            href="https://www.youtube.com/@TheAIRenaissance"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            YouTube →
+          </a>
+          <a
+            className="eco-btn eco-btn--ghost"
+            href="https://x.com/AnAIRenaissance"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            X →
+          </a>
+        </div>
       </header>
 
       {/* ---------- STACK STRIP ---------- */}
