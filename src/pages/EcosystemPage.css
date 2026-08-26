@@ -1,0 +1,357 @@
+/* ===== ECOSYSTEM HOMEPAGE — The AI Renaissance =====
+   New token layer scoped under .eco — does not touch company-page tokens. */
+
+.eco {
+  --ink: #0b0906;
+  --ink-raised: #14100a;
+  --ink-line: rgba(214, 178, 110, 0.16);
+  --parchment: #ede4d3;
+  --parchment-dim: #b5a88f;
+  --gold: #d6b26e;
+  --gold-bright: #ecd39c;
+  --copper: #b3714a;
+  --radius-e: 10px;
+
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(179, 113, 74, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 15% 20%, rgba(83, 62, 133, 0.08), transparent 55%),
+    var(--ink);
+  color: var(--parchment);
+  font-family: var(--font-body);
+}
+
+.eco ::selection { background: var(--gold); color: var(--ink); }
+
+/* ---------- type ---------- */
+.eco-display {
+  font-family: 'Cinzel', 'Outfit', serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+.eco-kicker {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eco-serif-muted { color: var(--parchment-dim); }
+
+/* ---------- hero ---------- */
+.eco-hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: calc(var(--space-32) + 2rem) var(--space-8) var(--space-24);
+  text-align: left;
+}
+.eco-hero__title {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.04;
+  margin: 1.25rem 0 1.5rem;
+  color: var(--parchment);
+}
+.eco-hero__title em {
+  font-style: normal;
+  color: var(--gold-bright);
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 0.06em;
+}
+.eco-hero__lede {
+  max-width: 46ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--parchment-dim);
+}
+.eco-hero__aside {
+  margin-top: 1.75rem;
+  max-width: 52ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--parchment-dim);
+  border-left: 1px solid var(--ink-line);
+  padding-left: 1.25rem;
+}
+.eco-hero__aside strong { color: var(--parchment); font-weight: 500; }
+
+/* ---------- stack strip ---------- */
+.eco-stack {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--space-8) var(--space-20);
+}
+.eco-stack__flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 0.9rem;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  color: var(--parchment);
+}
+.eco-stack__step { white-space: nowrap; }
+.eco-stack__arrow {
+  color: var(--gold);
+  opacity: 0.85;
+  user-select: none;
+}
+.eco-stack__maps {
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--parchment-dim);
+  opacity: 0.8;
+}
+
+/* ---------- chapters ---------- */
+.eco-projects {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--space-8) var(--space-24);
+  scroll-margin-top: 96px;
+}
+.eco-chapter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.eco-chapter-head h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+}
+.eco-chapter-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  color: var(--parchment-dim);
+}
+
+/* ---------- cards ---------- */
+.eco-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-e);
+  border: 1px solid var(--ink-line);
+  background: var(--ink-raised);
+  transition: border-color 0.35s ease, transform 0.35s ease;
+  min-height: 460px;
+}
+.eco-card:hover,
+.eco-card:focus-visible {
+  border-color: rgba(214, 178, 110, 0.45);
+  transform: translateY(-3px);
+}
+.eco-card--link:hover { cursor: pointer; }
+
+.eco-card__media {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ink-line);
+}
+.eco-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s ease;
+}
+.eco-card:hover .eco-card__media img { transform: scale(1.03); }
+
+/* typographic media for unbranded projects */
+.eco-card__typeplate {
+  aspect-ratio: 21 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--ink-line);
+  overflow: hidden;
+}
+.eco-card__typeplate-word {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.22em;
+  padding-left: 0.22em; /* optically balance tracking */
+}
+.eco-type--cursus {
+  background:
+    linear-gradient(180deg, #171006 0%, #21140700 30%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 34px,
+      rgba(214, 178, 110, 0.07) 34px 36px
+    ),
+    #150e06;
+}
+.eco-type--cursus .eco-card__typeplate-word { color: var(--copper); }
+.eco-type--launch {
+  background:
+    radial-gradient(480px 220px at 50% 45%, rgba(120, 96, 168, 0.14), transparent 70%),
+    #0e0b12;
+}
+.eco-type--launch .eco-card__typeplate-word { color: var(--parchment-dim); }
+.eco-type--studio .eco-card__typeplate-word { color: var(--gold); }
+.eco-type--studio {
+  background:
+    radial-gradient(420px 200px at 50% 50%, rgba(214, 178, 110, 0.10), transparent 70%),
+    #131007;
+}
+
+.eco-card__body {
+  position: relative;
+  padding: 1.6rem 1.9rem 1.9rem;
+  background:
+    linear-gradient(180deg, transparent 0%, var(--ink-raised) 38%);
+}
+.eco-card__body h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+  color: var(--parchment);
+  margin-bottom: 0.55rem;
+}
+.eco-card__tagline {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--gold-bright);
+  margin-bottom: 0.5rem;
+}
+.eco-card__desc {
+  max-width: 56ch;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--parchment-dim);
+}
+
+/* status chips */
+.eco-status {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.eco-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.eco-status--live {
+  color: #9fe3b0;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.eco-status--oss {
+  color: var(--gold-bright);
+  background: rgba(214, 178, 110, 0.10);
+  border: 1px solid rgba(214, 178, 110, 0.4);
+}
+.eco-status--soon {
+  color: var(--parchment-dim);
+  background: rgba(11, 9, 6, 0.55);
+  border: 1px solid var(--ink-line);
+}
+
+/* ---------- studio section ---------- */
+.eco-studio {
+  border-top: 1px solid var(--ink-line);
+  scroll-margin-top: 96px;
+}
+.eco-studio__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-8) var(--space-24);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-20);
+  align-items: start;
+}
+.eco-studio__inner p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--parchment-dim);
+  margin-bottom: 1.1rem;
+  max-width: 56ch;
+}
+.eco-studio__inner strong { color: var(--parchment); font-weight: 500; }
+
+/* ---------- cta ---------- */
+.eco-cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem; }
+.eco-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.eco-btn--solid {
+  background: var(--gold);
+  color: #1a130a;
+  border: 1px solid var(--gold);
+}
+.eco-btn--solid:hover { background: var(--gold-bright); border-color: var(--gold-bright); }
+.eco-btn--ghost {
+  color: var(--gold-bright);
+  border: 1px solid rgba(214, 178, 110, 0.4);
+}
+.eco-btn--ghost:hover { border-color: var(--gold); background: rgba(214, 178, 110, 0.08); }
+
+.eco-factlist { list-style: none; margin: 0; padding: 0; }
+.eco-factlist li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--ink-line);
+  font-size: 0.92rem;
+  color: var(--parchment-dim);
+}
+.eco-factlist li:last-child { border-bottom: none; }
+.eco-factlist .k {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .eco-hero { padding: var(--space-24) var(--space-5) var(--space-20); }
+  .eco-stack, .eco-projects { padding-left: var(--space-5); padding-right: var(--space-5); }
+  .eco-studio__inner { grid-template-columns: 1fr; gap: var(--space-12); padding: var(--space-20) var(--space-5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-card, .eco-card__media img, .eco-btn { transition: none; }
+  .eco-card:hover, .eco-card:focus-visible { transform: none; }
+  .eco-card:hover .eco-card__media img { transform: none; }
+}

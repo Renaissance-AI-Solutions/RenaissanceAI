@@ -1,9 +1,13 @@
+import { Link, useLocation } from 'react-router-dom';
 import './Footer.css';
 
+const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+};
+
 export const Footer = () => {
-    const scrollTo = (id: string) => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    };
+    const location = useLocation();
+    const isEcoHome = location.pathname === '/';
 
     return (
         <footer className="footer">
@@ -11,53 +15,71 @@ export const Footer = () => {
                 <div className="footer__grid">
                     <div className="footer__brand">
                         <div className="footer__logo">
-                            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="footer__logo-icon">
-                                <defs>
-                                    <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stopColor="#4f7df9" />
-                                        <stop offset="100%" stopColor="#7c3aed" />
-                                    </linearGradient>
-                                </defs>
-                                <circle cx="18" cy="18" r="17" stroke="url(#footerLogoGrad)" strokeWidth="2" fill="none" />
-                                <path d="M12 10h3l3 8 3-8h3L19 26h-2L12 10z" fill="url(#footerLogoGrad)" />
-                                <circle cx="18" cy="18" r="3" fill="url(#footerLogoGrad)" opacity="0.4" />
-                            </svg>
                             <span className="footer__name">
                                 Renaissance<span className="footer__name-accent">AI</span>
                             </span>
                         </div>
-                        <p className="footer__tagline">
-                            Bespoke AI Automation & Custom Software for industries where
-                            precision and privacy matter.
-                        </p>
+                        {isEcoHome ? (
+                            <p className="footer__tagline">
+                                The AI Renaissance: a collection of tools for AI agents,
+                                builders, and the emerging agentic economy.
+                            </p>
+                        ) : (
+                            <p className="footer__tagline">
+                                Bespoke AI Automation &amp; Custom Software for industries
+                                where precision and privacy matter.
+                            </p>
+                        )}
                     </div>
 
-                    <div className="footer__links">
-                        <h4>Solutions</h4>
-                        <button onClick={() => scrollTo('services')}>Custom Software</button>
-                        <button onClick={() => scrollTo('services')}>n8n Automation</button>
-                        <button onClick={() => scrollTo('local-llm')}>Local LLMs</button>
-                        <button onClick={() => scrollTo('voice-ai')}>Voice AI</button>
-                    </div>
-
-                    <div className="footer__links">
-                        <h4>Company</h4>
-                        <button onClick={() => scrollTo('why-us')}>About Us</button>
-                        <button onClick={() => scrollTo('funnel')}>Contact</button>
-                        <a href="https://renaissanceai.solutions">renaissanceai.solutions</a>
-                    </div>
+                    {isEcoHome ? (
+                        <>
+                            <div className="footer__links">
+                                <h4>Projects</h4>
+                                <a href="https://corpuslaw.us" target="_blank" rel="noopener noreferrer">Corpus ↗</a>
+                                <a href="https://github.com/Renaissance-AI-Solutions/consistorium" target="_blank" rel="noopener noreferrer">Consistorium ↗</a>
+                                <Link to="/solutions">Renaissance AI Solutions</Link>
+                            </div>
+                            <div className="footer__links">
+                                <h4>Ecosystem</h4>
+                                <a href="#projects">Projects</a>
+                                <a href="#studio">Studio</a>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className="footer__links">
+                                <h4>Solutions</h4>
+                                <button onClick={() => scrollTo('services')}>Custom Software</button>
+                                <button onClick={() => scrollTo('services')}>n8n Automation</button>
+                                <button onClick={() => scrollTo('local-llm')}>Local LLMs</button>
+                                <button onClick={() => scrollTo('voice-ai')}>Voice AI</button>
+                            </div>
+                            <div className="footer__links">
+                                <h4>Company</h4>
+                                <button onClick={() => scrollTo('why-us')}>About Us</button>
+                                <button onClick={() => scrollTo('funnel')}>Contact</button>
+                                <Link to="/">The AI Renaissance (home)</Link>
+                                <a href="https://renaissanceai.solutions">renaissanceai.solutions</a>
+                            </div>
+                        </>
+                    )}
 
                     <div className="footer__contact">
-                        <h4>Get Started</h4>
-                        <p>Ready to transform your workflows?</p>
-                        <button className="btn btn-primary" onClick={() => scrollTo('funnel')}>
-                            Request a Free Audit
-                        </button>
+                        <h4>{isEcoHome ? 'Solutions' : 'Get Started'}</h4>
+                        {isEcoHome ? (
+                            <p>The studio behind these projects also builds for clients.</p>
+                        ) : (
+                            <p>Ready to transform your workflows?</p>
+                        )}
+                        <Link to="/solutions" className="btn btn-primary" style={{ display: 'inline-block' }}>
+                            {isEcoHome ? 'Visit Renaissance AI Solutions' : 'Request a Free Audit'}
+                        </Link>
                     </div>
                 </div>
 
                 <div className="footer__bottom">
-                    <p>&copy; {new Date().getFullYear()} Renaissance AI Solutions. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} Renaissance AI. All rights reserved.</p>
                     <div className="footer__bottom-links">
                         <span>Built with precision in the USA</span>
                     </div>
