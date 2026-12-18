@@ -13,7 +13,7 @@ export function SolutionsPage() {
         'Bespoke AI automation, custom software, voice AI agents, and local LLM deployments engineered for HIPAA compliance. A decade of biotech engineering expertise.'
     );
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
             <Hero />
             <Services />
             <VoiceAIInfographic />

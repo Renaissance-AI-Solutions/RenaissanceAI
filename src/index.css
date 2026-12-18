@@ -134,7 +134,11 @@ button {
   font-family: var(--font-body);
   cursor: pointer;
   border: none;
-  outline: none;
+}
+
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 3px;
 }
 
 input, select, textarea {
@@ -143,6 +147,33 @@ input, select, textarea {
 }
 
 /* ===== UTILITY CLASSES ===== */
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-deep);
+  color: var(--color-text-white);
+  border: 2px solid var(--color-primary-light);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+}
 
 .container {
   width: 100%;
@@ -357,5 +388,19 @@ input, select, textarea {
   .btn-lg {
     padding: var(--space-4) var(--space-6);
     font-size: var(--text-base);
+  }
+}
+
+@media print {
+  .navbar,
+  .footer,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
   }
 }

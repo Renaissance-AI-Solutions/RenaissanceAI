@@ -11,7 +11,7 @@ export function LocalPage() {
         'Free custom website with affordable hosting, Google Business setup, and AI receptionists for Mississippi small businesses. Built in Neshoba County.'
     );
     return (
-        <main className="local">
+        <main id="main-content" tabIndex={-1} className="local">
             <section className="local__hero">
                 <div className="container">
                     <span className="badge">Philadelphia, MS · Neshoba County · East-Central Mississippi</span>

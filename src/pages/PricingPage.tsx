@@ -12,7 +12,7 @@ export function PricingPage() {
     const [annual, setAnnual] = useState(false);
 
     return (
-        <main className="pricing">
+        <main id="main-content" tabIndex={-1} className="pricing">
             <div className="container">
                 <span className="badge">Simple Pricing</span>
                 <h1 className="pricing__title">Plans That Pay For <span className="gradient-text">Themselves</span></h1>
