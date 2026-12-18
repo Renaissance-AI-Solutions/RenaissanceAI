@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyler Eakes — Resume</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.38in 0.42in;
+    }
+
+    :root {
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #2563eb;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--slate);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      font-size: 7.7pt;
+      line-height: 1.27;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: 100%;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 1.5pt solid var(--navy);
+      padding-bottom: 4.5pt;
+      margin-bottom: 5pt;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+      margin-bottom: 1.5pt;
+    }
+
+    .name {
+      font-size: 18.5pt;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .headline {
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      margin-bottom: 3pt;
+    }
+
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2pt;
+      font-size: 7.3pt;
+      color: var(--muted);
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6pt;
+    }
+
+    .links-grid a {
+      color: var(--slate);
+      font-weight: 500;
+      border-bottom: 0.5pt solid var(--border);
+      padding-bottom: 0.5pt;
+    }
+
+    .links-grid a.primary-link {
+      color: var(--accent);
+      border-bottom-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .sep {
+      color: var(--subtle);
+      user-select: none;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* Summary */
+    .summary {
+      background: #f8fafc;
+      border-left: 2.5pt solid var(--accent);
+      padding: 4pt 7.5pt;
+      margin-bottom: 5.5pt;
+      font-size: 7.55pt;
+      line-height: 1.27;
+      color: var(--navy);
+    }
+
+    /* Two-column body */
+    .columns {
+      display: grid;
+      grid-template-columns: 1.76fr 1fr;
+      gap: 10.5pt;
+      align-items: start;
+      margin-bottom: 6pt;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 5.5pt;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--navy);
+      border-bottom: 1pt solid var(--border-light);
+      padding-bottom: 1.8pt;
+      margin-bottom: 4pt;
+      display: flex;
+      align-items: center;
+      gap: 4.5pt;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 2.8pt;
+      height: 7.2pt;
+      background: var(--accent);
+      border-radius: 1pt;
+    }
+
+    /* Experience */
+    .role {
+      margin-bottom: 4.8pt;
+      break-inside: avoid;
+    }
+
+    .role:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 5pt;
+      margin-bottom: 1.5pt;
+    }
+
+    .role-title-org {
+      font-size: 7.55pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .role-org {
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .role-dates {
+      font-size: 7.05pt;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 7.5pt;
+      margin-bottom: 1.6pt;
+      font-size: 7.38pt;
+      line-height: 1.24;
+      color: var(--slate);
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: 6.6pt;
+      line-height: 1.32;
+    }
+
+    .bullets strong, .project-desc strong, .teaching-item strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Sidebar Projects */
+    .project {
+      margin-bottom: 4pt;
+      break-inside: avoid;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 3.5pt;
+      margin-bottom: 0.8pt;
+    }
+
+    .project-name {
+      font-size: 7.75pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .project-links {
+      font-size: 6.95pt;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .project-links a {
+      color: var(--accent);
+    }
+
+    .project-tag {
+      font-size: 7.05pt;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .project-desc {
+      font-size: 7.05pt;
+      line-height: 1.21;
+      color: var(--slate);
+    }
+
+    /* Skills */
+    .skill-group {
+      margin-bottom: 2.2pt;
+      font-size: 7.05pt;
+      line-height: 1.21;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Education */
+    .edu-item {
+      margin-bottom: 1.8pt;
+      font-size: 7.05pt;
+      line-height: 1.21;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-school {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hackathons {
+      margin-top: 2.2pt;
+      font-size: 7pt;
+      line-height: 1.21;
+      color: var(--slate);
+    }
+
+    .hackathons strong {
+      color: var(--navy);
+    }
+
+    /* Teaching & Community Full-Width Footer Band */
+    .teaching-band {
+      border-top: 1pt solid var(--border-light);
+      padding-top: 4.5pt;
+      break-inside: avoid;
+    }
+
+    .teaching-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 10.5pt;
+    }
+
+    .teaching-item {
+      font-size: 7.2pt;
+      line-height: 1.23;
+      color: var(--slate);
+    }
+
+    .teaching-head {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.8pt;
+    }
+
+    .teaching-head a {
+      font-weight: 600;
+      font-size: 7pt;
+    }
+
+    @media print {
+      body {
+        margin: 0;
+      }
+      a {
+        color: var(--accent);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-top">
+        <h1 class="name">Tyler Eakes</h1>
+      </div>
+      <div class="headline">Agentic Systems Engineer | AI Educator &amp; Consultant | Scientific Software Engineer</div>
+      <div class="links-grid">
+        <div class="links-row">
+          <a class="primary-link" href="mailto:teakesdev@gmail.com">teakesdev@gmail.com</a>
+          <span class="sep">·</span>
+          <a class="primary-link" href="https://renaissanceai.solutions">renaissanceai.solutions</a>
+          <span class="sep">·</span>
+          <a href="https://www.youtube.com/@TheAIRenaissance">youtube.com/@TheAIRenaissance</a>
+          <span class="sep">·</span>
+          <a href="https://x.com/AnAIRenaissance">x.com/AnAIRenaissance</a>
+        </div>
+        <div class="links-row">
+          <a href="https://www.linkedin.com/in/tyler-eakes/">linkedin.com/in/tyler-eakes</a>
+          <span class="sep">·</span>
+          <a href="https://github.com/teakesdev">github.com/teakesdev</a>
+          <span class="sep">·</span>
+          <a href="https://github.com/Renaissance-AI-Solutions">github.com/Renaissance-AI-Solutions</a>
+          <span class="sep">·</span>
+          <a href="https://paxel.ycombinator.com/results/cfvo8zsq">YC Paxel report</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="summary">
+      Agentic systems engineer and AI consultant building production multi-agent platforms, practical business automation, and privacy-conscious local/private LLM workflows. Leveraging a background in scientific and full-stack software engineering, I help teams and local businesses put AI to work safely through custom systems, advisory, and hands-on AI for Business training.
+    </section>
+
+    <div class="columns">
+      <!-- LEFT / MAIN COLUMN -->
+      <main class="main-col">
+        <section class="section">
+          <h2 class="section-title">Experience</h2>
+
+          <article class="role">
+            <div class="role-header">
+              <div class="role-title-org">Founder &amp; Principal Engineer <span class="role-org">| Renaissance AI Solutions</span></div>
+              <div class="role-dates">Oct 2022 – Present</div>
+            </div>
+            <ul class="bullets">
+              <li>Built and operate <strong>Corpus</strong> (<a href="https://corpuslaw.us">corpuslaw.us</a>), a production AI <span class="nowrap">legal-research</span> and <span class="nowrap">company-formation</span> platform: 3.48M+ provisions across 726 US jurisdictions, served to AI agents through a hosted MCP server with metered API keys and paid plans.</li>
+              <li>Run a <span class="nowrap">multi-agent</span> engineering operation as the sole engineer: Claude Code, Codex, Devin and Hermes agents working in isolated git worktrees under <span class="nowrap">spec-first</span> plans, independent <span class="nowrap">cross-model</span> review, local CI gates and a <span class="nowrap">machine-wide</span> build lock; wrote the rules and tooling that keep the fleet from colliding. Up to 29 concurrent agent sessions; 1,285 sessions, 1,681 hours and 2,543 commits directing agents in 2026 (<a href="https://paxel.ycombinator.com/results/cfvo8zsq">YC Paxel report</a>).</li>
+              <li>Designed <strong>Cursus</strong>, governance infrastructure for organizations that employ AI agents: an <span class="nowrap">append-only</span> delegation ledger, <span class="nowrap">fail-closed</span> spend and transition gates, work graphs authored by an orchestrating agent, review councils, and human approvals signed in the macOS Secure Enclave; submitted to the Colosseum Crypto World's Fair with a verifiable Solana devnet evidence pack.</li>
+              <li>Designed, built and deployed a Clay → n8n → Instantly → GoHighLevel <span class="nowrap">lead-generation</span> pipeline for a <span class="nowrap">regenerative-medicine</span> client: 8,400+ businesses through a ~23-step enrichment and verification waterfall, more than doubling cold open rates (31% → 65%), plus an LLM reply agent that classifies intent, books <span class="nowrap">timezone-aware</span> meetings and logs every decision to a QC audit.</li>
+              <li>Built <strong>RenaissanceCRM</strong>, a <span class="nowrap">multi-tenant</span> FastAPI/React CRM where autonomous prospecting agents research businesses, generate demo sites and queue outreach behind human approval gates, with a Vapi voice agent and <span class="nowrap">HMAC-verified</span> webhooks.</li>
+              <li>Run <a href="https://www.youtube.com/@TheAIRenaissance">The AI Renaissance</a> YouTube channel on an <span class="nowrap">agent-driven</span> video pipeline with automated visual QA gates.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="role-header">
+              <div class="role-title-org">Senior Software Engineer <span class="role-org">| Renegade.bio, Berkeley, CA</span></div>
+              <div class="role-dates">Jun 2021 – Aug 2022</div>
+            </div>
+            <ul class="bullets">
+              <li>Sole engineer owning a legacy Laboratory Information Management System (LIMS) through rapid-scaling COVID and monkeypox testing; maintained, documented and redesigned the system.</li>
+              <li>Partnered with lab scientists to build RT-qPCR workflows for raw result upload, analysis and interpretation, including an algorithmic engine that decides result outcomes and manages retesting.</li>
+              <li>Integrated the LIMS with adjacent software, APIs and lab instrumentation; automated CDC test-result reporting by API, daily data backups and recurring data capture and analysis.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="role-header">
+              <div class="role-title-org">Laboratory Data Manager (Bioinformatics) <span class="role-org">| Sangamo Therapeutics, Richmond, CA</span></div>
+              <div class="role-dates">May 2019 – May 2021</div>
+            </div>
+            <ul class="bullets">
+              <li>Led the company-wide Benchling ELN, Registry and Inventory rollout; training raised adoption 25–35%.</li>
+              <li>Built Python automation on a custom Benchling API wrapper: filesystem-watchdog ingestion that detects instrument output files, parses results and uploads them to ELN entries linked to per-sample registry records; scheduled warehouse backups for disaster recovery.</li>
+              <li>Implemented custom JavaScript interfaces, registry schemas and an inventory barcoding feature in Zebra Programming Language (ZPL).</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="role-header">
+              <div class="role-title-org">Software Developer (Cheminformatics) <span class="role-org">| Scilligence, Cambridge, MA</span></div>
+              <div class="role-dates">Feb 2018 – May 2019</div>
+            </div>
+            <ul class="bullets">
+              <li>Technical project owner for Registration, ELN and SDMS products, shipping features across the JavaScript client and C#/ASP.NET server.</li>
+              <li>Developed graph-based cheminformatics algorithms, including MOL → HELM conversion for peptides and RNA by slicing molecular graphs into monomer subgraphs, plus workflows for DNA-encoded library screening and HIPAA-compliant data sharing.</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <!-- RIGHT / SIDEBAR COLUMN -->
+      <aside class="side-col">
+        <section class="section">
+          <h2 class="section-title">Selected Projects</h2>
+
+          <div class="project">
+            <div class="project-head">
+              <span class="project-name">Corpus</span>
+              <span class="project-links">(<a href="https://corpuslaw.us">Live</a> · <a href="https://github.com/teakesdev/corpus-agent-kit">Agent kit</a>)</span>
+            </div>
+            <div class="project-desc">
+              <span class="project-tag">AI legal research &amp; <span class="nowrap">agent-native</span> company formation · Corpus Autopilot won Track 4, Qwen International Hackathon 2026.</span> Hybrid vector + <span class="nowrap">full-text</span> search over federal, state and municipal law (Aurora Postgres, pgvector, ltree, pg_trgm) fed by Python ingestion of USLM/CFR XML and municipal code converters. Autonomous coverage agent that grows and <span class="nowrap">re-verifies</span> jurisdictions, with cited answers checkable against official text. Agents run LLC and nonprofit intake for 50 states + DC and hand the founder a prefilled filing, payable by Stripe or USDC on Solana. Next.js · Vercel · Stripe · Redis · Sentry · PostHog.
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="project-head">
+              <span class="project-name">Corpus Open</span>
+              <span class="project-links">(<a href="https://github.com/teakesdev/corpus-open">GitHub</a>)</span>
+            </div>
+            <div class="project-desc">
+              <span class="project-tag">Hermes Agent plugin · listed on mcpservers.org.</span> Catches hallucinated case citations and misquoted records in AI-drafted court filings for self-represented litigants; local-first, never files or sends.
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="project-head">
+              <span class="project-name">Consistorium</span>
+              <span class="project-links">(<a href="https://github.com/Renaissance-AI-Solutions/consistorium">GitHub</a> · <a href="https://www.npmjs.com/package/consistorium">npm</a>)</span>
+            </div>
+            <div class="project-desc">
+              <span class="project-tag"><span class="nowrap">Local-first</span> MCP server for <span class="nowrap">multi-model</span> development.</span> Gives a strategist model <span class="nowrap">read-only</span>, <span class="nowrap">provenance-labeled</span> access to live git state, tasks and agent handoffs, so coding agents spend less time <span class="nowrap">re-discovering</span> context.
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="project-head">
+              <span class="project-name">DeepInvestigate</span>
+              <span class="project-links">(<a href="https://github.com/Renaissance-AI-Solutions/DeepInvestigate">GitHub</a>)</span>
+            </div>
+            <div class="project-desc">
+              <span class="project-tag">GraphRAG investigative research.</span> Temporal knowledge graphs (Neo4j + Graphiti) and a STORM pipeline that writes cited articles where every fact traces to its source.
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="project-head">
+              <span class="project-name">SentinelFOIA</span>
+            </div>
+            <div class="project-desc">
+              Drafts and files FOIA requests via a multi-provider LLM router and Playwright portal automation, with a statutory-deadline engine.
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Skills</h2>
+          <div class="skill-group"><span class="skill-label">Agentic:</span> MCP servers · agent harnesses &amp; context engineering · multi-agent orchestration · tool design · human-approval gates · evals &amp; cross-model review · Claude API / Agent SDK · OpenAI · Hermes</div>
+          <div class="skill-group"><span class="skill-label">Automation:</span> n8n · Clay · Instantly · GoHighLevel · Vapi · Playwright · webhooks · Stripe · x402 / USDC</div>
+          <div class="skill-group"><span class="skill-label">Data &amp; RAG:</span> RAG / GraphRAG · pgvector &amp; hybrid search · embeddings · Neo4j · PostgreSQL · Redis</div>
+          <div class="skill-group"><span class="skill-label">Languages:</span> Python · TypeScript · SQL · FastAPI · Next.js / React · Node.js · C#</div>
+          <div class="skill-group"><span class="skill-label">Infra:</span> Vercel · AWS (Aurora) · GCP · Docker · local LLMs (MLX, Ollama, LM Studio) · CI/CD</div>
+          <div class="skill-group"><span class="skill-label">Science:</span> bio/cheminformatics · RDKit · LIMS / ELN (Benchling) · NumPy · Pandas</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Education &amp; Hackathons</h2>
+          <div class="edu-item"><span class="edu-school">University of Mississippi</span> — Ph.D. program, Medicinal Chemistry <span class="nowrap">(2013–15, DNF)</span></div>
+          <div class="edu-item"><span class="edu-school">Mississippi State University</span> — B.S. Chemistry <span class="nowrap">(2009–13)</span></div>
+          <div class="hackathons"><strong>Hackathons:</strong> Qwen International 2026, Track 4 winner (Corpus Autopilot) · Colosseum Crypto World's Fair · MIT Hacking Medicine · H0 (Vercel × AWS) · Hermes</div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="teaching-band">
+      <h2 class="section-title">Teaching &amp; Community</h2>
+      <div class="teaching-grid">
+        <div class="teaching-item">
+          <div class="teaching-head">AI for Business Workshops (<a href="https://renaissanceai.solutions/classes">renaissanceai.solutions/classes</a>)</div>
+          Now offering hands-on introductory sessions, half-day workshops, and private team trainings for local businesses covering daily AI workflows, prompting, automation, and data privacy.
+        </div>
+        <div class="teaching-item">
+          <div class="teaching-head">The AI Renaissance (<a href="https://www.youtube.com/@TheAIRenaissance">youtube.com/@TheAIRenaissance</a>)</div>
+          Practical explainers, demos, and experiments built with an agent-driven video pipeline, plus three interactive AI browser games in <a href="https://renaissanceai.solutions/games/index.html">The Arcade</a>.
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
