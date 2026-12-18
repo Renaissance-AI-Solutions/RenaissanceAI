@@ -166,6 +166,16 @@
     object-position: center top;
 }
 
+.about-project-card__media:has(img[src$="lockup.png"]) {
+    aspect-ratio: 1672 / 941;
+    background: #040c13;
+}
+
+.about-project-card__media img[src$="lockup.png"] {
+    object-fit: contain;
+    object-position: center;
+}
+
 .about-project-card__body {
     padding: var(--space-6);
     display: flex;

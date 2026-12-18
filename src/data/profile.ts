@@ -302,6 +302,8 @@ export const PROJECTS: ProjectItem[] = [
       'Covers real shipping builds, developer tools, and practical AI systems',
     ],
     tech: ['HyperFrames', 'FFmpeg', 'TTS / Kokoro', 'Visual QA Gates'],
+    image: '/projects/the-ai-renaissance/lockup.png',
+    imageAlt: 'The AI Renaissance official lockup: marble bust, classical arch, and gold wordmark reading Intelligence in service of civilization.',
     links: [
       { label: 'YouTube (@TheAIRenaissance)', href: 'https://www.youtube.com/@TheAIRenaissance', external: true },
       { label: 'X (@AnAIRenaissance)', href: 'https://x.com/AnAIRenaissance', external: true },

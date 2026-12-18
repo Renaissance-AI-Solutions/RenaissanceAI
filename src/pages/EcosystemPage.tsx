@@ -114,30 +114,40 @@ export function EcosystemPage() {
     <main id="main-content" tabIndex={-1} className="eco">
       {/* ---------- HERO ---------- */}
       <header className="eco-hero">
-        <p className="eco-kicker">The AI Renaissance · Renaissance AI Solutions</p>
-        <h1 className="eco-display eco-hero__title">
-          Building infrastructure for the <em>AI Renaissance</em>.
-        </h1>
-        <p className="eco-hero__lede">
-          Practical AI automation and websites for local businesses, hands-on AI workshops for
-          teams, and open tools for the emerging agentic economy.
-        </p>
-        <aside className="eco-hero__aside">
-          <strong>Founded by Tyler Eakes.</strong> Nearly a decade of biotech LIMS &amp;
-          cheminformatics engineering applied to real business workflows, local-first AI, and
-          production multi-agent systems.
-        </aside>
-        <div className="eco-cta-row">
-          <Link to="/solutions" className="eco-btn eco-btn--solid">
-            Get AI working in your business →
-          </Link>
-          <Link to="/classes" className="eco-btn eco-btn--solid-muted">
-            Book an AI class →
-          </Link>
-          <Link to="/about" className="eco-btn eco-btn--ghost">
-            About &amp; projects →
-          </Link>
+        <div className="eco-hero__copy">
+          <p className="eco-kicker">The AI Renaissance · Renaissance AI Solutions</p>
+          <h1 className="eco-display eco-hero__title">
+            Building infrastructure for the <em>AI Renaissance</em>.
+          </h1>
+          <p className="eco-hero__lede">
+            Practical AI automation and websites for local businesses, hands-on AI workshops for
+            teams, and open tools for the emerging agentic economy.
+          </p>
+          <aside className="eco-hero__aside">
+            <strong>Founded by Tyler Eakes.</strong> Nearly a decade of biotech LIMS &amp;
+            cheminformatics engineering applied to real business workflows, local-first AI, and
+            production multi-agent systems.
+          </aside>
+          <div className="eco-cta-row">
+            <Link to="/solutions" className="eco-btn eco-btn--solid">
+              Get AI working in your business →
+            </Link>
+            <Link to="/classes" className="eco-btn eco-btn--solid-muted">
+              Book an AI class →
+            </Link>
+            <Link to="/about" className="eco-btn eco-btn--ghost">
+              About &amp; projects →
+            </Link>
+          </div>
         </div>
+        <figure className="eco-hero__lockup">
+          <img
+            src="/projects/the-ai-renaissance/lockup.png"
+            alt="The AI Renaissance — Intelligence in service of civilization."
+            width="1672"
+            height="941"
+          />
+        </figure>
       </header>
 
       {/* ---------- STACK STRIP ---------- */}
