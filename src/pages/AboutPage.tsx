@@ -124,21 +124,44 @@ export function AboutPage() {
             <span className="about-badge">Portfolio &amp; Infrastructure</span>
             <h2 id="projects-heading">Projects Built Under The AI Renaissance</h2>
             <p className="about-section-sub">
-              Production platforms, open-source developer tools, governance infrastructure,
-              and internal systems — built and operated directly.
+              9 projects spanning production platforms, open-source developer tools, governance
+              infrastructure, and internal systems — built and operated directly.
             </p>
           </div>
 
           <div className="about-projects__grid">
             {PROJECTS.map((project) => (
               <article key={project.id} className="about-project-card">
-                {project.image && (
-                  <div className="about-project-card__media">
+                {project.image && project.wordmark ? (
+                  <div className="about-project-card__media about-project-card__media--cursus">
                     <img
                       src={project.image}
-                      alt={project.imageAlt ?? `${project.name} graphic`}
+                      alt={project.imageAlt ?? `${project.name} emblem`}
+                      className="about-project-card__cursus-logo"
+                    />
+                    <img
+                      src={project.wordmark}
+                      alt={project.wordmarkAlt ?? `${project.name} wordmark`}
+                      className="about-project-card__cursus-wordmark"
                     />
                   </div>
+                ) : (
+                  project.image && (
+                    <div
+                      className={`about-project-card__media${
+                        project.id === 'corpus-open'
+                          ? ' about-project-card__media--legal-kit'
+                          : project.id === 'corpus-open-hermes'
+                            ? ' about-project-card__media--hermes'
+                            : ''
+                      }`}
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt ?? `${project.name} graphic`}
+                      />
+                    </div>
+                  )
                 )}
 
                 <div className="about-project-card__body">

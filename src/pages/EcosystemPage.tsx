@@ -130,16 +130,17 @@ const LOCAL_SOLUTIONS = [
   },
 ];
 
-const MORE_PROJECTS = [
-  {
-    name: 'Corpus Open & Corpus Hermes',
-    tag: 'Open Source · MCP',
-    blurb: 'Open legal MCP tools (listed on mcpservers.org) and Hermes agent integrations.',
-  },
+const MORE_PROJECTS: Array<{
+  name: string;
+  tag: string;
+  blurb: string;
+  href?: string;
+}> = [
   {
     name: 'DeepInvestigate',
     tag: 'Open Source · Research',
     blurb: 'Structured multi-step investigation and source-backed evidence synthesis.',
+    href: 'https://github.com/Renaissance-AI-Solutions/DeepInvestigate',
   },
   {
     name: 'SentinelFOIA',
@@ -148,7 +149,7 @@ const MORE_PROJECTS = [
   },
   {
     name: 'RenaissanceCRM',
-    tag: 'Private Repo',
+    tag: 'Private Repo · Internal',
     blurb: 'Multi-tenant CRM with autonomous prospecting behind human approval gates and Vapi voice.',
   },
 ];
@@ -254,7 +255,7 @@ export function EcosystemPage() {
             </h2>
           </div>
           <Link to="/about#projects" className="eco-btn eco-btn--ghost">
-            Explore all 8 projects →
+            Explore all 9 projects →
           </Link>
         </div>
 
@@ -286,57 +287,180 @@ export function EcosystemPage() {
           status="oss"
         />
 
-        {/* Compact 2-column grid for Cursus + More Projects */}
-        <div className="eco-compact-grid">
-          <article className="eco-compact-card" id="project-cursus">
-            <div className="eco-compact-card__top">
-              <span className="eco-mini-card__tag">Private Repo · Colosseum Submission</span>
-              <span className="eco-inline-status eco-status--soon">Governance</span>
+        <div className="eco-chapter-spacer" />
+
+        <ChapterHead n="III" title="Corpus Open" />
+        <div className="eco-showcase-grid">
+          <article className="eco-showcase-card" id="project-corpus-open">
+            <div className="eco-showcase-card__media eco-showcase-card__media--legal-kit">
+              <img
+                src="/projects/corpus-open/legal-kit.png"
+                alt="Corpus Open Legal Kit banner showing leather-bound legal volumes, hashed sources, labeled facts, counsel packets, and MCP tools."
+                loading="lazy"
+              />
             </div>
-            <h3 className="eco-display">Cursus</h3>
-            <p className="eco-compact-card__tagline">
-              Governance infrastructure for agentic organizations.
+            <div className="eco-showcase-card__body">
+              <div className="eco-showcase-card__top">
+                <span className="eco-mini-card__tag">Open-Source Legal Toolkit &amp; MCP</span>
+                <span className="eco-inline-status eco-status--oss">Open Source · Apache-2.0</span>
+              </div>
+              <h3 className="eco-display">Corpus Open — Legal Kit</h3>
+              <p className="eco-showcase-card__tagline">
+                Open-source local-first legal tools for humans and AI agents.
+              </p>
+              <p className="eco-showcase-card__desc">
+                Plain-file, SQLite-backed legal toolkit with hashed tamper-evident sources,
+                provenance-labeled facts, organized counsel packets, and MCP tools for AI agents.
+                Local-first: never files, sends, or contacts anyone.
+              </p>
+              <div className="eco-showcase-card__actions">
+                <a
+                  href="https://github.com/teakesdev/corpus-open"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="eco-btn eco-btn--solid-muted eco-btn--sm"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href="https://mcpservers.org/servers/teakesdev/corpus-open"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="eco-btn eco-btn--ghost eco-btn--sm"
+                >
+                  mcpservers.org ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article className="eco-showcase-card" id="project-corpus-open-hermes">
+            <div className="eco-showcase-card__media eco-showcase-card__media--hermes">
+              <img
+                src="/projects/corpus-open/hermes.png"
+                alt="Corpus Open for Hermes banner reading AI legal work. Real sources."
+                loading="lazy"
+              />
+            </div>
+            <div className="eco-showcase-card__body">
+              <div className="eco-showcase-card__top">
+                <span className="eco-mini-card__tag">Hermes Agent Plugin</span>
+                <span className="eco-inline-status eco-status--oss">Open Source · Hermes</span>
+              </div>
+              <h3 className="eco-display">Corpus Open for Hermes</h3>
+              <p className="eco-showcase-card__tagline">
+                AI legal work backed by real sources — catches hallucinated citations locally.
+              </p>
+              <p className="eco-showcase-card__desc">
+                Hermes Agent plugin that checks AI-drafted court filings and research against real
+                case law, statutes, and source records before anything is submitted. Keeps every
+                document local on your machine.
+              </p>
+              <div className="eco-showcase-card__actions">
+                <a
+                  href="https://github.com/teakesdev/corpus-open"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="eco-btn eco-btn--solid-muted eco-btn--sm"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href="https://github.com/teakesdev/corpus-hermes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="eco-btn eco-btn--ghost eco-btn--sm"
+                >
+                  Corpus Hermes ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div className="eco-chapter-spacer" />
+
+        <ChapterHead n="IV" title="Cursus" />
+        <article className="eco-cursus-card" id="project-cursus">
+          <div className="eco-cursus-card__emblem">
+            <img
+              src="/projects/cursus/logo.png"
+              alt="Cursus marble-gold Roman aqueduct emblem inside a bronze medallion on dark marble."
+              loading="lazy"
+            />
+          </div>
+          <div className="eco-cursus-card__content">
+            <div className="eco-cursus-card__top">
+              <span className="eco-mini-card__tag">Colosseum Crypto World&apos;s Fair</span>
+              <span className="eco-inline-status eco-status--soon">Private Repo · World&apos;s Fair</span>
+            </div>
+            <h3 className="sr-only">Cursus</h3>
+            <div className="eco-cursus-card__wordmark">
+              <img
+                src="/projects/cursus/wordmark.png"
+                alt="Cursus bronze Roman-column wordmark"
+                loading="lazy"
+              />
+            </div>
+            <p className="eco-cursus-card__tagline">
+              Governance infrastructure for organizations that employ AI agents.
             </p>
-            <p className="eco-compact-card__desc">
-              Append-only delegation ledger, fail-closed spend and state-transition gates,
-              review councils, and human approvals signed in the macOS Secure Enclave.
-              Submitted to the Colosseum Crypto World&apos;s Fair with a verifiable Solana
-              devnet evidence pack.
+            <p className="eco-cursus-card__desc">
+              Append-only delegation ledger, fail-closed spend and state-transition gates, work
+              graphs authored by an orchestrating agent, review councils, and human approvals
+              signed in the macOS Secure Enclave. Submitted to the Colosseum Crypto World&apos;s
+              Fair with a verifiable Solana devnet evidence pack.
             </p>
             <div className="eco-compact-card__tags" aria-label="Cursus technologies">
               <span>Python</span>
               <span>TypeScript</span>
               <span>Solana</span>
-              <span>Secure Enclave</span>
+              <span>macOS Secure Enclave</span>
               <span>React</span>
             </div>
-            <Link to="/about#projects" className="eco-compact-card__link">
-              View architecture details →
-            </Link>
-          </article>
-
-          <article className="eco-compact-card">
-            <div className="eco-compact-card__top">
-              <span className="eco-mini-card__tag">More Projects</span>
-              <span className="eco-inline-status eco-status--oss">Studio &amp; OSS</span>
+            <div className="eco-cursus-card__foot">
+              <Link to="/about#projects" className="eco-compact-card__link">
+                View architecture details →
+              </Link>
             </div>
-            <h3 className="eco-display">Across the Studio</h3>
-            <ul className="eco-more-list">
-              {MORE_PROJECTS.map((item) => (
-                <li key={item.name}>
-                  <div className="eco-more-list__head">
-                    <strong>{item.name}</strong>
-                    <span>{item.tag}</span>
-                  </div>
-                  <p>{item.blurb}</p>
-                </li>
-              ))}
-            </ul>
+          </div>
+        </article>
+
+        {/* Compact 3-column More Projects strip */}
+        <section className="eco-more-strip" aria-labelledby="eco-more-heading">
+          <div className="eco-more-strip__head">
+            <div>
+              <span className="eco-mini-card__tag">Across the Studio</span>
+              <h3 id="eco-more-heading" className="eco-display">
+                More Projects
+              </h3>
+            </div>
             <Link to="/about#projects" className="eco-compact-card__link">
-              Explore all 8 projects →
+              Explore all 9 projects →
             </Link>
-          </article>
-        </div>
+          </div>
+          <div className="eco-more-grid">
+            {MORE_PROJECTS.map((item) => (
+              <article key={item.name} className="eco-more-item">
+                <div className="eco-more-list__head">
+                  <strong>{item.name}</strong>
+                  <span>{item.tag}</span>
+                </div>
+                <p>{item.blurb}</p>
+                {item.href && (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="eco-more-item__link"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
       </section>
 
       {/* ---------- THE ARCADE ---------- */}

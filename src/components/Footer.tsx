@@ -81,7 +81,7 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <Link to="/about#projects">All 8 projects →</Link>
+                <Link to="/about#projects">All 9 projects →</Link>
               </li>
             </ul>
           </div>

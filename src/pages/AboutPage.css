@@ -264,6 +264,65 @@
     object-position: center top;
 }
 
+.about-project-card__media:has(img[src$="graphic.png"]) {
+    aspect-ratio: 1731 / 909;
+    background: #07050c;
+}
+
+.about-project-card__media:has(img[src$="graphic.png"]) img {
+    object-fit: cover;
+    object-position: center;
+}
+
+.about-project-card__media--legal-kit {
+    aspect-ratio: 3 / 2;
+    background: #070605;
+}
+
+.about-project-card__media--legal-kit img {
+    object-fit: cover;
+    object-position: center;
+}
+
+.about-project-card__media--hermes {
+    aspect-ratio: 16 / 9;
+    background: #070605;
+}
+
+.about-project-card__media--hermes img {
+    object-fit: cover;
+    object-position: center;
+}
+
+.about-project-card__media--cursus {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    padding: clamp(1rem, 2.5vw, 1.65rem);
+    background: radial-gradient(circle at 30% 50%, rgba(214, 178, 110, 0.14), transparent 65%), #070605;
+}
+
+.about-project-card__media--cursus img.about-project-card__cursus-logo {
+    width: 38%;
+    height: auto;
+    max-width: 220px;
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(214, 178, 110, 0.34);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.about-project-card__media--cursus img.about-project-card__cursus-wordmark {
+    width: auto;
+    max-width: 48%;
+    max-height: 46%;
+    object-fit: contain;
+}
+
 .about-project-card__media:has(img[src$="lockup.png"]) {
     aspect-ratio: 1672 / 941;
     background: #040c13;

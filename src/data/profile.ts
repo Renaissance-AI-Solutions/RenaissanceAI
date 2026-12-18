@@ -27,6 +27,8 @@ export interface ProjectItem {
   tech: string[];
   image?: string;
   imageAlt?: string;
+  wordmark?: string;
+  wordmarkAlt?: string;
   note?: string;
   links: ProjectLink[];
 }
@@ -171,19 +173,45 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'corpus-open',
-    name: 'Corpus Open & Corpus Hermes',
-    category: 'Open-Source Legal MCP & Agent Skills',
+    name: 'Corpus Open — Legal Kit',
+    category: 'Open-Source Legal Toolkit & MCP',
     status: 'oss',
-    statusLabel: 'Open Source',
-    tagline: 'Open legal tools and agent integrations for US statutory and regulatory lookup.',
+    statusLabel: 'Open Source · Apache-2.0',
+    tagline: 'Open-source local-first legal tools for humans and AI agents.',
     description:
-      'Open-source MCP tools and Hermes agent integration connecting AI coding and research agents to structured US legal data.',
+      'Plain-file, SQLite-backed legal toolkit with hashed tamper-evident sources, provenance-labeled facts, organized counsel packets, and MCP tools for AI agents. Local-first: never files, sends, or contacts anyone.',
     highlights: [
-      'Corpus Open is listed on mcpservers.org for open MCP discovery',
-      'Includes Corpus Hermes integration for Hermes agent workflows',
+      'Hashed tamper-evident sources and provenance-labeled facts',
+      'Structured matter organization and layered counsel packet generation',
+      'Listed on mcpservers.org for open MCP discovery',
     ],
-    tech: ['MCP', 'TypeScript', 'Python', 'Hermes'],
+    tech: ['MCP', 'Python', 'SQLite', 'Apache-2.0', 'Local-First'],
+    image: '/projects/corpus-open/legal-kit.png',
+    imageAlt:
+      'Corpus Open Legal Kit banner showing leather-bound legal volumes, hashed sources, labeled facts, counsel packets, and MCP tools.',
     note: 'Listed on mcpservers.org',
+    links: [
+      { label: 'GitHub (teakesdev/corpus-open)', href: 'https://github.com/teakesdev/corpus-open', external: true },
+      { label: 'mcpservers.org', href: 'https://mcpservers.org/servers/teakesdev/corpus-open', external: true },
+    ],
+  },
+  {
+    id: 'corpus-open-hermes',
+    name: 'Corpus Open for Hermes',
+    category: 'Hermes Agent Plugin',
+    status: 'oss',
+    statusLabel: 'Open Source · Hermes',
+    tagline: 'AI legal work backed by real sources — catches hallucinated citations locally.',
+    description:
+      'Hermes Agent plugin that checks AI-drafted court filings and research against real case law, statutes, and source records before anything is submitted. Keeps every document local on your machine.',
+    highlights: [
+      'Catches hallucinated case citations and misquoted records in AI-drafted filings',
+      'Companion Corpus Hermes integration for Hermes agent workflows',
+      'Local-first design: never files or sends on your behalf',
+    ],
+    tech: ['Hermes', 'MCP', 'Python', 'Citation Guard', 'Local-First'],
+    image: '/projects/corpus-open/hermes.png',
+    imageAlt: 'Corpus Open for Hermes banner reading AI legal work. Real sources.',
     links: [
       { label: 'Corpus Open (GitHub)', href: 'https://github.com/teakesdev/corpus-open', external: true },
       { label: 'Corpus Hermes (GitHub)', href: 'https://github.com/teakesdev/corpus-hermes', external: true },
@@ -224,7 +252,7 @@ export const PROJECTS: ProjectItem[] = [
     name: 'Cursus',
     category: 'Agent Governance & Secure Approvals',
     status: 'private',
-    statusLabel: 'Private Repo · Hackathon',
+    statusLabel: "Private Repo · World's Fair",
     tagline: 'Governance infrastructure for organizations that employ AI agents.',
     description:
       'An append-only delegation ledger, fail-closed spend and transition gates, work graphs authored by an orchestrating agent, review councils, and human approvals signed in the macOS Secure Enclave.',
@@ -233,6 +261,10 @@ export const PROJECTS: ProjectItem[] = [
       'Fail-closed spend and state-transition gates with hardware-backed human sign-off',
     ],
     tech: ['Python', 'TypeScript', 'Solana', 'macOS Secure Enclave', 'React'],
+    image: '/projects/cursus/logo.png',
+    imageAlt: 'Cursus marble-gold Roman aqueduct emblem inside a bronze medallion on dark marble.',
+    wordmark: '/projects/cursus/wordmark.png',
+    wordmarkAlt: 'Cursus bronze Roman-column wordmark',
     note: 'Private repository',
     links: [],
   },
