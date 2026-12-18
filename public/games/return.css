@@ -1,0 +1,6 @@
+#arcade-back{position:fixed;top:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;color:#ffefce;background:#0d111ef5;border:1px solid #ffeecc4f;border-top:none;border-radius:0 0 9px 9px;padding:7px 15px;z-index:5000;font:600 12px/1.3 system-ui;text-decoration:none;cursor:pointer;transition:opacity .25s;white-space:nowrap;letter-spacing:.3px}
+#arcade-back svg{width:14px;height:14px;flex:none}
+#arcade-back:hover,#arcade-back:focus-visible{background:#332e29;opacity:1}
+#arcade-back.asleep:not(:hover,:focus-visible){opacity:0;pointer-events:none}
+#arcade-back:focus-visible{outline:2px solid #ffdf9f;outline-offset:2px}
+@media(max-height:500px){#arcade-back{font-size:10px;padding:3px 10px}}

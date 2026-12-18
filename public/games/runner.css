@@ -1,0 +1,8 @@
+body{height:100dvh;display:grid;place-items:center;background:#030914}
+#canvas{width:min(100vw,177.77778dvh)!important;height:auto!important;aspect-ratio:16/9;outline:none}
+#status{background:linear-gradient(90deg,#081524f5,#091526cc 42%,#15243b42),url(valley.webp) center/cover;align-items:flex-start;padding:8vw;overflow:hidden}
+#status h1{font:normal clamp(36px,6vw,94px)/1.04 Georgia,serif;letter-spacing:-.03em;color:#fff3d1;margin:14px 0 26px}
+#status strong{color:#ffe3a0;font:600 12px/1.4 system-ui;letter-spacing:.2em}
+#status p{font:500 14px/1.5 system-ui;color:#fff4d6}
+#status-progress{position:static;accent-color:#ffcf75;display:block;width:min(72vw,360px);height:8px;margin:0}
+#status-notice{margin:18px 0}
