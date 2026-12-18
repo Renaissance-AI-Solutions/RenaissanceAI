@@ -12,7 +12,7 @@
     left: 0;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(79, 125, 249, 0.06), transparent 70%);
+    background: radial-gradient(circle, rgba(214, 178, 110, 0.08), transparent 70%);
     pointer-events: none;
 }
 
@@ -48,7 +48,7 @@
 .server-diagram__ring {
     position: absolute;
     border-radius: 50%;
-    border: 1px solid rgba(79, 125, 249, 0.1);
+    border: 1px solid rgba(214, 178, 110, 0.16);
 }
 
 .server-diagram__ring--1 {
@@ -60,7 +60,7 @@
 .server-diagram__ring--2 {
     width: 260px;
     height: 260px;
-    border-color: rgba(124, 58, 237, 0.06);
+    border-color: rgba(179, 113, 74, 0.12);
     animation: pulseGlow 4s ease-in-out 1s infinite;
 }
 
@@ -167,7 +167,7 @@
     gap: var(--space-4);
     padding: var(--space-5);
     border-radius: var(--radius-lg);
-    border-color: rgba(79, 125, 249, 0.15) !important;
+    border-color: rgba(214, 178, 110, 0.24) !important;
 }
 
 .local-llm__callout-icon {

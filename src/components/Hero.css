@@ -27,7 +27,7 @@
 .hero__orb--1 {
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(79, 125, 249, 0.4), transparent 70%);
+    background: radial-gradient(circle, rgba(214, 178, 110, 0.32), transparent 70%);
     top: -10%;
     right: -5%;
     animation-delay: 0s;
@@ -36,7 +36,7 @@
 .hero__orb--2 {
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 70%);
+    background: radial-gradient(circle, rgba(179, 113, 74, 0.28), transparent 70%);
     bottom: 10%;
     left: -8%;
     animation-delay: -3s;
@@ -45,7 +45,7 @@
 .hero__orb--3 {
     width: 250px;
     height: 250px;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.2), transparent 70%);
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.14), transparent 70%);
     top: 40%;
     left: 50%;
     animation-delay: -5s;
@@ -55,8 +55,8 @@
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(79, 125, 249, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(79, 125, 249, 0.03) 1px, transparent 1px);
+        linear-gradient(rgba(214, 178, 110, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 178, 110, 0.035) 1px, transparent 1px);
     background-size: 60px 60px;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
     -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
@@ -89,15 +89,17 @@
     background: var(--color-success);
     display: inline-block;
     animation: pulseGlow 2s ease-in-out infinite;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
 }
 
 .hero__title {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-family: 'Cinzel', var(--font-heading), serif;
+    font-size: clamp(2.4rem, 5.5vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     margin-bottom: var(--space-6);
-    line-height: 1.1;
+    line-height: 1.12;
+    color: var(--color-text-white);
 }
 
 .hero__subtitle {
@@ -160,7 +162,7 @@
 .hero__scroll-mouse {
     width: 24px;
     height: 38px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(214, 178, 110, 0.28);
     border-radius: 12px;
     display: flex;
     justify-content: center;

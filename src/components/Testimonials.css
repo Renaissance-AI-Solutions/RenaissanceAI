@@ -1,7 +1,65 @@
-.testimonials { padding: 6rem 0; text-align: center; }
-.testimonials__title { font-size: 2.2rem; margin: 1rem 0 2.5rem; }
-.testimonials__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; text-align: left; }
-.testimonials__card { padding: 1.5rem; border-radius: 12px; }
-.testimonials__card blockquote { margin: 0 0 1rem; font-style: italic; line-height: 1.6; }
-.testimonials__card figcaption { display: flex; flex-direction: column; gap: 0.2rem; }
-.testimonials__card figcaption span { opacity: 0.7; font-size: 0.9rem; }
+.testimonials {
+    padding: var(--space-24) 0;
+    background: var(--color-bg-deep);
+    text-align: center;
+    position: relative;
+}
+
+.testimonials::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(214, 178, 110, 0.25), transparent);
+}
+
+.testimonials__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin: var(--space-4) 0 var(--space-10);
+    color: var(--color-text-white);
+}
+
+.testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+    text-align: left;
+}
+
+.testimonials__card {
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-card);
+    border: 1px solid rgba(214, 178, 110, 0.16);
+    transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.testimonials__card:hover {
+    border-color: rgba(214, 178, 110, 0.34);
+    transform: translateY(-2px);
+}
+
+.testimonials__card blockquote {
+    margin: 0 0 var(--space-4);
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--color-text-white);
+}
+
+.testimonials__card figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.testimonials__card figcaption strong {
+    color: var(--color-primary-light);
+}
+
+.testimonials__card figcaption span {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+}
