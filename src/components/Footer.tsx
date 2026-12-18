@@ -10,14 +10,20 @@ export const Footer = () => {
         <div className="footer__grid">
           <div className="footer__brand">
             <Link to="/" className="footer__logo">
+              <img
+                src="/brand/ai-renaissance-icon.jpg"
+                alt=""
+                width={36}
+                height={36}
+                className="footer__logo-img"
+              />
               <span className="footer__name">
-                Renaissance<span className="footer__name-accent">AI</span>
+                The AI <span className="footer__name-accent">Renaissance</span>
               </span>
             </Link>
             <p className="footer__tagline">
-              Practical AI automation for local businesses, hands-on AI education &amp;
-              team training, and open agentic infrastructure built by{' '}
-              <Link to="/about">{OWNER.name}</Link>.
+              AI automation for local businesses, open-source agent tooling, and practical
+              builds from <Link to="/about">The AI Renaissance</Link>.
             </p>
             <p className="footer__site-url">
               <a href={OWNER.siteUrl} target="_blank" rel="noopener noreferrer">
@@ -33,7 +39,6 @@ export const Footer = () => {
               <li><Link to="/solutions">Solutions</Link></li>
               <li><Link to="/local">Local Business</Link></li>
               <li><Link to="/pricing">Pricing</Link></li>
-              <li><Link to="/classes">AI Classes</Link></li>
               <li><Link to="/about">About &amp; Projects</Link></li>
               <li><a href={ARCADE_INDEX_URL}>The Arcade</a></li>
               <li><Link to="/resume">Resume</Link></li>
@@ -101,8 +106,8 @@ export const Footer = () => {
                 </li>
               ))}
             </ul>
-            <Link to="/classes#inquire" className="btn btn-primary footer__cta">
-              Book an AI Workshop →
+            <Link to="/solutions#funnel" className="footer__cta">
+              Start a Project →
             </Link>
           </div>
         </div>

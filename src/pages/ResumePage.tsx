@@ -3,11 +3,11 @@ import {
   CREDENTIALS,
   EDUCATION,
   EXPERIENCE,
+  MEDIA_AND_COMMUNITY,
   OWNER,
   PROJECTS,
   SKILLS,
   SOCIALS,
-  TEACHING_ITEMS,
 } from '../data/profile';
 import { usePageMeta } from '../hooks/usePageMeta';
 import './ResumePage.css';
@@ -15,7 +15,7 @@ import './ResumePage.css';
 export function ResumePage() {
   usePageMeta(
     'Resume — Tyler Eakes | Renaissance AI Solutions',
-    'Resume of Tyler Eakes — Founder & Principal Engineer at Renaissance AI Solutions. Multi-agent systems, MCP servers, n8n/CRM automation, HIPAA-ready local LLMs, and biotech LIMS/cheminformatics.'
+    'Resume of Tyler Eakes — Agentic Systems Engineer & AI Consultant at Renaissance AI Solutions. Multi-agent systems, MCP servers, n8n/CRM automation, HIPAA-ready local LLMs, and biotech LIMS/cheminformatics.'
   );
 
   const handlePrint = () => {
@@ -28,20 +28,20 @@ export function ResumePage() {
         {/* Action bar (hidden on print) */}
         <div className="resume-actions no-print">
           <div className="resume-actions__left">
-            <span className="badge">Curriculum Vitae</span>
+            <span className="resume-badge">Curriculum Vitae</span>
             <p>Clean printable resume · No phone number published</p>
           </div>
           <div className="resume-actions__buttons">
             <a
               href={OWNER.resumePdfUrl}
               download
-              className="btn btn-primary"
+              className="resume-btn resume-btn--solid"
             >
               Download PDF ↓
             </a>
             <button
               type="button"
-              className="btn btn-ghost"
+              className="resume-btn resume-btn--ghost"
               onClick={handlePrint}
             >
               Print
@@ -88,22 +88,29 @@ export function ResumePage() {
             <p className="resume-summary">{OWNER.summary}</p>
           </section>
 
-          {/* Teaching & Community */}
-          <section className="resume-section" aria-labelledby="res-teaching">
-            <h2 id="res-teaching">Teaching &amp; Community</h2>
-            <div className="resume-teaching-grid">
-              {TEACHING_ITEMS.map((item) => (
-                <div key={item.id} className="resume-teaching-item">
+          {/* Media & Portfolio */}
+          <section className="resume-section" aria-labelledby="res-media">
+            <h2 id="res-media">Media &amp; Portfolio</h2>
+            <div className="resume-media-grid">
+              {MEDIA_AND_COMMUNITY.map((item) => (
+                <div key={item.id} className="resume-media-item">
                   <h3>{item.title}</h3>
-                  <p className="resume-teaching-item__format">{item.format}</p>
-                  <p>{item.description}</p>
+                  <p className="resume-media-item__format">{item.format}</p>
+                  <p className="resume-media-item__desc">{item.description}</p>
+                  <p className="resume-media-item__link no-print">
+                    {item.external ? (
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        {item.linkLabel} ↗
+                      </a>
+                    ) : item.staticAsset ? (
+                      <a href={item.href}>{item.linkLabel} →</a>
+                    ) : (
+                      <Link to={item.href}>{item.linkLabel} →</Link>
+                    )}
+                  </p>
                 </div>
               ))}
             </div>
-            <p className="resume-teaching-note no-print">
-              See full workshop curriculum and inquiry form on{' '}
-              <Link to="/classes">AI Classes (/classes)</Link>.
-            </p>
           </section>
 
           {/* Experience */}

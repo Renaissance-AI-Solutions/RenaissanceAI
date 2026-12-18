@@ -23,7 +23,7 @@ const STATUS_CLASS: Record<ProjectStatus, string> = {
 export function AboutPage() {
   usePageMeta(
     'About Tyler Eakes & Projects — The AI Renaissance',
-    'Tyler Eakes — founder of Renaissance AI Solutions and The AI Renaissance. From chemistry and biotech LIMS/cheminformatics to production MCP legal infrastructure, multi-agent governance, AI workshops, and browser games.'
+    'Tyler Eakes — founder of Renaissance AI Solutions and The AI Renaissance. From chemistry and biotech LIMS/cheminformatics to production MCP legal infrastructure, multi-agent governance, local LLMs, and browser games.'
   );
 
   return (
@@ -31,17 +31,17 @@ export function AboutPage() {
       {/* Hero & Founder Story */}
       <section className="about-hero">
         <div className="container">
-          <span className="badge">Founder &amp; Builder · Renaissance AI Solutions</span>
+          <span className="about-badge">Founder &amp; Builder · Renaissance AI Solutions</span>
           <h1 className="about-hero__title">
             {OWNER.name} &amp;{' '}
-            <span className="gradient-text">The AI Renaissance</span>
+            <span className="about-gold-text">The AI Renaissance</span>
           </h1>
           <p className="about-hero__lede">
             From chemistry labs and regulated biotech software to production AI systems,
-            local LLM infrastructure, and hands-on AI education.
+            privacy-conscious local LLM infrastructure, and agentic developer tools.
           </p>
 
-          <div className="about-story glass">
+          <div className="about-story">
             <div className="about-story__arc">
               <div className="about-story__step">
                 <span className="about-story__step-num">01</span>
@@ -63,24 +63,24 @@ export function AboutPage() {
               </div>
               <div className="about-story__step">
                 <span className="about-story__step-num">03</span>
-                <h2>Agentic Systems &amp; AI Education</h2>
+                <h2>Agentic Systems &amp; Local AI</h2>
                 <p>
                   Returned home to Mississippi to run Renaissance AI Solutions — shipping custom
-                  automation, HIPAA-ready local LLMs, legal MCP infrastructure, open-source agent
-                  tooling, and practical AI classes for local businesses.
+                  automation, HIPAA-ready local LLMs, legal MCP infrastructure, and open-source
+                  agent tooling.
                 </p>
               </div>
             </div>
           </div>
 
           <div className="about-hero__actions">
-            <Link to="/classes" className="btn btn-primary">
-              Book an AI Class →
+            <Link to="/solutions#funnel" className="about-btn about-btn--solid">
+              Work With Us →
             </Link>
-            <Link to="/solutions" className="btn btn-ghost">
+            <Link to="/solutions" className="about-btn about-btn--ghost">
               Explore Solutions
             </Link>
-            <Link to="/resume" className="btn btn-ghost">
+            <Link to="/resume" className="about-btn about-btn--ghost">
               View Resume
             </Link>
           </div>
@@ -91,13 +91,13 @@ export function AboutPage() {
       <section className="about-credentials" aria-labelledby="credentials-heading">
         <div className="container">
           <div className="about-section-head">
-            <span className="badge">Verified Track Record</span>
+            <span className="about-badge">Verified Track Record</span>
             <h2 id="credentials-heading">Credentials, Hackathons &amp; Agentic Output</h2>
           </div>
 
           <div className="about-credentials__grid">
             {CREDENTIALS.map((cred) => (
-              <article key={cred.id} className="about-cred-card glass">
+              <article key={cred.id} className="about-cred-card">
                 <h3>{cred.title}</h3>
                 <p className="about-cred-card__sub">{cred.subtitle}</p>
                 <p className="about-cred-card__detail">{cred.detail}</p>
@@ -121,7 +121,7 @@ export function AboutPage() {
       <section className="about-projects" id="projects" aria-labelledby="projects-heading">
         <div className="container">
           <div className="about-section-head">
-            <span className="badge">Portfolio &amp; Infrastructure</span>
+            <span className="about-badge">Portfolio &amp; Infrastructure</span>
             <h2 id="projects-heading">Projects Built Under The AI Renaissance</h2>
             <p className="about-section-sub">
               Production platforms, open-source developer tools, governance infrastructure,
@@ -131,7 +131,7 @@ export function AboutPage() {
 
           <div className="about-projects__grid">
             {PROJECTS.map((project) => (
-              <article key={project.id} className="about-project-card glass">
+              <article key={project.id} className="about-project-card">
                 {project.image && (
                   <div className="about-project-card__media">
                     <img
@@ -198,7 +198,7 @@ export function AboutPage() {
       <section className="about-arcade" id="arcade" aria-labelledby="arcade-heading">
         <div className="container">
           <div className="about-section-head">
-            <span className="badge">Play In Your Browser</span>
+            <span className="about-badge">Play In Your Browser</span>
             <h2 id="arcade-heading">The Arcade</h2>
             <p className="about-section-sub">
               Three original browser games — free to play with no account required.{' '}
@@ -208,7 +208,7 @@ export function AboutPage() {
 
           <div className="about-arcade__grid">
             {GAMES.map((game) => (
-              <article key={game.slug} className="about-game-card glass">
+              <article key={game.slug} className="about-game-card">
                 <div className="about-game-card__media">
                   <img src={game.image} alt={game.alt} loading="lazy" />
                 </div>
@@ -217,7 +217,7 @@ export function AboutPage() {
                   <h3>{game.title}</h3>
                   <p className="about-game-card__desc">{game.description}</p>
                   <p className="about-game-card__controls">{game.controlsNote}</p>
-                  <a href={game.href} className="btn btn-primary about-game-card__btn">
+                  <a href={game.href} className="about-btn about-btn--solid about-game-card__btn">
                     Play {game.title} →
                   </a>
                 </div>
@@ -226,7 +226,7 @@ export function AboutPage() {
           </div>
 
           <div className="about-arcade__all">
-            <a href={ARCADE_INDEX_URL} className="btn btn-ghost">
+            <a href={ARCADE_INDEX_URL} className="about-btn about-btn--ghost">
               Open Full Arcade Shelf (/games) →
             </a>
           </div>
@@ -237,7 +237,7 @@ export function AboutPage() {
       <section className="about-socials" aria-labelledby="socials-heading">
         <div className="container">
           <div className="about-section-head">
-            <span className="badge">The AI Renaissance Channel &amp; Profiles</span>
+            <span className="about-badge">The AI Renaissance Channel &amp; Profiles</span>
             <h2 id="socials-heading">Follow the Builds &amp; Get in Touch</h2>
           </div>
 
@@ -248,7 +248,7 @@ export function AboutPage() {
                 href={social.href}
                 target={social.external ? '_blank' : undefined}
                 rel={social.external ? 'noopener noreferrer' : undefined}
-                className="about-social-card glass"
+                className="about-social-card"
               >
                 <span className="about-social-card__icon">
                   <SocialIcon id={social.id} size={22} />
@@ -264,24 +264,24 @@ export function AboutPage() {
             ))}
           </div>
 
-          <div className="about-bottom-cta glass">
+          <div className="about-bottom-cta">
             <div>
-              <h2>Want to work together or host a workshop?</h2>
+              <h2>Want to build together or deploy AI in your business?</h2>
               <p>
-                Whether you need an AI workflow for your business, a hands-on team class, or an
-                engineer who ships from spec to production.
+                Whether you need an automated business workflow, a private local LLM deployment,
+                or an engineer who ships from spec to production.
               </p>
             </div>
             <div className="about-bottom-cta__actions">
-              <Link to="/classes" className="btn btn-primary">
-                Book an AI Class
+              <Link to="/solutions#funnel" className="about-btn about-btn--solid">
+                Work With Us →
               </Link>
-              <Link to="/solutions" className="btn btn-ghost">
-                Work With Us
-              </Link>
-              <Link to="/resume" className="btn btn-ghost">
+              <Link to="/resume" className="about-btn about-btn--ghost">
                 View Resume
               </Link>
+              <a href={OWNER.emailHref} className="about-btn about-btn--ghost">
+                Email Tyler
+              </a>
             </div>
           </div>
         </div>

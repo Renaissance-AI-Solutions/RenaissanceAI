@@ -71,16 +71,20 @@ export interface EducationItem {
   period: string;
 }
 
-export interface TeachingItem {
+export interface MediaCommunityItem {
   id: string;
   title: string;
   format: string;
   description: string;
+  href: string;
+  linkLabel: string;
+  external: boolean;
+  staticAsset?: boolean;
 }
 
 export const OWNER = {
   name: 'Tyler Eakes',
-  title: 'Founder & Principal Engineer',
+  title: 'Agentic Systems Engineer | AI Consultant & Systems Architect | Scientific Software Engineer',
   company: 'Renaissance AI Solutions',
   email: 'teakesdev@gmail.com',
   emailHref: 'mailto:teakesdev@gmail.com',
@@ -88,7 +92,7 @@ export const OWNER = {
   paxelReportUrl: 'https://paxel.ycombinator.com/results/cfvo8zsq',
   resumePdfUrl: '/resume/Tyler-Eakes-Resume.pdf',
   summary:
-    'Founder and principal engineer building production AI automation, custom software, HIPAA-ready local LLM systems, and agentic developer infrastructure. Nearly a decade of prior biotech LIMS, ELN, and cheminformatics engineering experience, now applied to small businesses, regulated teams, AI education, and multi-agent software.',
+    'Agentic systems engineer and AI consultant building production multi-agent platforms, practical business automation, and privacy-conscious local/private LLM workflows. Leveraging a background in scientific and full-stack software engineering, I help teams and local businesses put AI to work safely through custom systems, advisory, and clear technical guidance.',
 } as const;
 
 export const SOCIALS: SocialLink[] = [
@@ -487,26 +491,36 @@ export const EDUCATION: EducationItem[] = [
   },
 ];
 
-export const TEACHING_ITEMS: TeachingItem[] = [
+export const MEDIA_AND_COMMUNITY: MediaCommunityItem[] = [
   {
-    id: 'intro-session',
-    title: 'Intro Session (90 Minutes)',
-    format: 'Executive & Community Overview',
+    id: 'the-ai-renaissance',
+    title: 'The AI Renaissance',
+    format: 'YouTube Channel',
     description:
-      'Live, jargon-free demonstration for business owners, chambers of commerce, and leadership teams focused on practical AI capabilities and realistic ROI.',
+      'Practical AI explainers, demos, and real shipping builds produced on an agent-driven video pipeline with automated visual QA gates.',
+    href: 'https://www.youtube.com/@TheAIRenaissance',
+    linkLabel: 'Watch @TheAIRenaissance',
+    external: true,
   },
   {
-    id: 'hands-on-workshop',
-    title: 'Hands-On Half-Day Workshop',
-    format: 'Interactive Working Session',
+    id: 'the-arcade',
+    title: 'The Arcade',
+    format: 'Playable Browser Games',
     description:
-      'Guided working session where attendees practice structured prompting and build real templates and workflow drafts for their own business operations.',
+      'Three original playable browser games — The Last Rehearsal, Mars Mayhem, and The Last Runner — built directly in the browser with no account required.',
+    href: '/games/index.html',
+    linkLabel: 'Open The Arcade',
+    external: false,
+    staticAsset: true,
   },
   {
-    id: 'private-team-training',
-    title: 'Private Team Training',
-    format: 'Custom Company Curriculum',
+    id: 'portfolio-oss',
+    title: 'Portfolio & Open Source',
+    format: 'Production & Open Tooling',
     description:
-      'Tailored training built around a company’s specific department workflows, software stack, and data privacy or HIPAA-ready requirements.',
+      'Full showcase across Corpus, Consistorium, Cursus, DeepInvestigate, and open-source MCP tooling.',
+    href: '/about',
+    linkLabel: 'Explore All Projects',
+    external: false,
   },
 ];

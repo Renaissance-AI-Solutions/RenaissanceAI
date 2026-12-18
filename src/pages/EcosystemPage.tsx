@@ -3,18 +3,19 @@ import {
   ARCADE_CONTROLS_SUMMARY,
   ARCADE_INDEX_URL,
   GAMES,
+  OWNER,
   SOCIALS,
 } from '../data/profile';
 import { SocialIcon } from '../components/SocialIcons';
 import { usePageMeta } from '../hooks/usePageMeta';
 import './EcosystemPage.css';
 
-type Status = 'live' | 'oss' | 'soon';
+type Status = 'live' | 'oss' | 'private';
 
 const statusChip: Record<Status, { label: string; cls: string }> = {
-  live: { label: 'Live', cls: 'eco-status--live' },
+  live: { label: 'Live · Production', cls: 'eco-status--live' },
   oss: { label: 'Open Source · Live', cls: 'eco-status--oss' },
-  soon: { label: 'In Development', cls: 'eco-status--soon' },
+  private: { label: 'Private Repo · Hackathon', cls: 'eco-status--soon' },
 };
 
 function Status({ s }: { s: Status }) {
@@ -52,7 +53,6 @@ function ImageCard(props: {
       {props.external ? (
         <a
           className="card-link-wrap"
-          style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
           href={props.href}
           target="_blank"
           rel="noopener noreferrer"
@@ -60,10 +60,7 @@ function ImageCard(props: {
           {inner}
         </a>
       ) : (
-        <Link
-          to={props.href}
-          style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
-        >
+        <Link className="card-link-wrap" to={props.href}>
           {inner}
         </Link>
       )}
@@ -75,11 +72,63 @@ function ImageCard(props: {
 function ChapterHead({ n, title }: { n: string; title: string }) {
   return (
     <div className="eco-chapter-head">
-      <h2>{title}</h2>
-      <span className="eco-chapter-num">{n}</span>
+      <h3>{title}</h3>
+      <span className="eco-chapter-num" aria-hidden="true">
+        {n}
+      </span>
     </div>
   );
 }
+
+const PROOF_METRICS = [
+  {
+    value: '3.48M+',
+    label: 'US legal provisions indexed (Corpus)',
+  },
+  {
+    value: '726',
+    label: 'Jurisdictions covered',
+  },
+  {
+    value: '2,543',
+    label: 'Agent-directed commits in 2026 (YC Paxel report)',
+  },
+  {
+    value: 'Track 4 Winner',
+    label: 'Qwen International Hackathon 2026',
+  },
+];
+
+const LOCAL_SOLUTIONS = [
+  {
+    title: 'Websites & Local Presence',
+    tag: 'Mississippi Small Business',
+    desc: 'Custom mobile-first sites built before you pay a dime, paired with Google Business Profile setup and review capture.',
+    to: '/local',
+    cta: 'See local business offer →',
+  },
+  {
+    title: 'n8n Workflow Automation',
+    tag: 'Lead Gen & Operations',
+    desc: 'Multi-step enrichment, intake, CRM routing, and AI reply agents with human approval gates and audit logging.',
+    to: '/solutions',
+    cta: 'Explore automation →',
+  },
+  {
+    title: 'Voice AI Receptionists',
+    tag: '24/7 Call Handling',
+    desc: 'Natural voice agents that answer missed or after-hours calls, qualify inquiries, book appointments, and sync to your CRM.',
+    to: '/solutions',
+    cta: 'See voice AI →',
+  },
+  {
+    title: 'HIPAA-Ready Local LLMs',
+    tag: 'Private Apple Silicon Inference',
+    desc: 'On-premises AI on dedicated Apple Silicon hardware — keeping patient records, client files, and proprietary data off public clouds.',
+    to: '/solutions',
+    cta: 'Explore local LLMs →',
+  },
+];
 
 const MORE_PROJECTS = [
   {
@@ -95,7 +144,7 @@ const MORE_PROJECTS = [
   {
     name: 'SentinelFOIA',
     tag: 'Private Repo',
-    blurb: 'Automated public-records tracking, deadline management, and compliance workflows.',
+    blurb: 'Automated public-records tracking, statutory deadline management, and compliance workflows.',
   },
   {
     name: 'RenaissanceCRM',
@@ -106,75 +155,115 @@ const MORE_PROJECTS = [
 
 export function EcosystemPage() {
   usePageMeta(
-    'The AI Renaissance — AI Automation, Workshops & Agentic Infrastructure',
-    'AI automation for local businesses, hands-on AI classes and team workshops, and open infrastructure for the agentic economy by Tyler Eakes and Renaissance AI Solutions.'
+    'The AI Renaissance — AI Automation, Local LLMs & Agentic Infrastructure',
+    'AI automation for local businesses, custom software, HIPAA-ready local LLMs, and open infrastructure for the agentic economy by Tyler Eakes and Renaissance AI Solutions.'
   );
 
   return (
     <main id="main-content" tabIndex={-1} className="eco">
-      {/* ---------- HERO ---------- */}
+      {/* ---------- EDITORIAL HERO ---------- */}
       <header className="eco-hero">
-        <div className="eco-hero__copy">
-          <p className="eco-kicker">The AI Renaissance · Renaissance AI Solutions</p>
-          <h1 className="eco-display eco-hero__title">
-            Building infrastructure for the <em>AI Renaissance</em>.
-          </h1>
-          <p className="eco-hero__lede">
-            Practical AI automation and websites for local businesses, hands-on AI workshops for
-            teams, and open tools for the emerging agentic economy.
-          </p>
-          <aside className="eco-hero__aside">
-            <strong>Founded by Tyler Eakes.</strong> Nearly a decade of biotech LIMS &amp;
-            cheminformatics engineering applied to real business workflows, local-first AI, and
-            production multi-agent systems.
-          </aside>
-          <div className="eco-cta-row">
-            <Link to="/solutions" className="eco-btn eco-btn--solid">
-              Get AI working in your business →
-            </Link>
-            <Link to="/classes" className="eco-btn eco-btn--solid-muted">
-              Book an AI class →
-            </Link>
-            <Link to="/about" className="eco-btn eco-btn--ghost">
-              About &amp; projects →
-            </Link>
-          </div>
+        <p className="eco-kicker">The AI Renaissance · Renaissance AI Solutions</p>
+        <h1 className="eco-display eco-hero__title">
+          Practical AI for local business.{' '}
+          <em>Open infrastructure</em> for the agentic economy.
+        </h1>
+        <p className="eco-hero__lede">
+          Custom websites, n8n workflow automation, Voice AI receptionists, and HIPAA-ready
+          local LLMs — engineered alongside production legal MCP servers and multi-agent
+          coordination tooling.
+        </p>
+        <aside className="eco-hero__aside">
+          <strong>Founded by {OWNER.name}.</strong> Nearly a decade of biotech LIMS &amp;
+          cheminformatics engineering applied to real business operations, private local-first
+          AI, and production multi-agent systems.
+        </aside>
+        <div className="eco-cta-row">
+          <Link to="/solutions" className="eco-btn eco-btn--solid">
+            AI Solutions for Local Business →
+          </Link>
+          <Link to="/about" className="eco-btn eco-btn--solid-muted">
+            About &amp; Projects →
+          </Link>
+          <Link to="/resume" className="eco-btn eco-btn--ghost">
+            View Resume
+          </Link>
         </div>
-        <figure className="eco-hero__lockup">
-          <img
-            src="/projects/the-ai-renaissance/lockup.png"
-            alt="The AI Renaissance — Intelligence in service of civilization."
-            width="1672"
-            height="941"
-          />
-        </figure>
       </header>
 
-      {/* ---------- STACK STRIP ---------- */}
-      <section className="eco-stack" aria-label="How the projects fit together">
-        <div className="eco-stack__flow">
-          <span className="eco-stack__step">Discover tools</span>
-          <span className="eco-stack__arrow">→</span>
-          <span className="eco-stack__step">Coordinate agents</span>
-          <span className="eco-stack__arrow">→</span>
-          <span className="eco-stack__step">Establish an organization</span>
-          <span className="eco-stack__arrow">→</span>
-          <span className="eco-stack__step">Operate it</span>
+      {/* ---------- PROOF / CREDENTIALS BAR ---------- */}
+      <section className="eco-proof" aria-label="Verified engineering proof points">
+        <div className="eco-proof__inner">
+          {PROOF_METRICS.map((item) => (
+            <div key={item.label} className="eco-proof__item">
+              <strong className="eco-display">{item.value}</strong>
+              <span>{item.label}</span>
+            </div>
+          ))}
         </div>
-        <p className="eco-stack__maps">
-          Discovery&nbsp;project → Consistorium → Corpus → Cursus
-        </p>
       </section>
 
-      {/* ---------- PROJECT CHAPTERS ---------- */}
-      <section className="eco-projects" id="projects">
-        {/* Corpus — establishing an organization */}
+      {/* ---------- FOR LOCAL BUSINESSES ---------- */}
+      <section className="eco-studio" id="studio" aria-labelledby="eco-local-heading">
+        <div className="eco-studio__inner">
+          <div className="eco-studio__head">
+            <div>
+              <p className="eco-kicker">Renaissance AI Solutions</p>
+              <h2 id="eco-local-heading" className="eco-display">
+                For Local Businesses
+              </h2>
+              <p className="eco-studio__sub">
+                Work directly with the engineer building your systems — from free custom
+                websites in Mississippi to automated lead pipelines and private on-premises
+                LLMs.
+              </p>
+            </div>
+            <div className="eco-cta-row eco-cta-row--compact">
+              <Link to="/solutions" className="eco-btn eco-btn--solid">
+                Explore Solutions →
+              </Link>
+              <Link to="/pricing" className="eco-btn eco-btn--solid-muted">
+                View Pricing
+              </Link>
+              <Link to="/solutions#funnel" className="eco-btn eco-btn--ghost">
+                Request a Free Audit
+              </Link>
+            </div>
+          </div>
+
+          <div className="eco-solutions-grid">
+            {LOCAL_SOLUTIONS.map((sol) => (
+              <Link key={sol.title} to={sol.to} className="eco-solution-card">
+                <span className="eco-solution-card__tag">{sol.tag}</span>
+                <h3>{sol.title}</h3>
+                <p>{sol.desc}</p>
+                <span className="eco-solution-card__cta">{sol.cta}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- FEATURED PROJECTS ---------- */}
+      <section className="eco-projects" id="projects" aria-labelledby="eco-projects-heading">
+        <div className="eco-projects__intro">
+          <div>
+            <p className="eco-kicker">Production &amp; Open Source</p>
+            <h2 id="eco-projects-heading" className="eco-display">
+              Featured Projects
+            </h2>
+          </div>
+          <Link to="/about#projects" className="eco-btn eco-btn--ghost">
+            Explore all 8 projects →
+          </Link>
+        </div>
+
         <ChapterHead n="I" title="Corpus" />
         <ImageCard
           num="corpus"
           name="CORPUS"
           tagline="Legal infrastructure for AI agents."
-          desc="3.48M+ US provisions across 726 jurisdictions, formation workflows, and a hosted MCP server with metered API keys."
+          desc="3.48M+ US provisions across 726 jurisdictions, formation workflows, and a hosted MCP server with metered API keys and paid plans."
           img="/projects/corpus/phrase.png"
           alt="CORPUS gold column-letter wordmark: The law, open. The work, done."
           href="https://corpuslaw.us"
@@ -182,15 +271,14 @@ export function EcosystemPage() {
           status="live"
         />
 
-        <div style={{ height: 'var(--space-16)' }} />
+        <div className="eco-chapter-spacer" />
 
-        {/* Consistorium — coordinating agents */}
         <ChapterHead n="II" title="Consistorium" />
         <ImageCard
           num="consistorium"
           name="CONSISTORIUM"
           tagline="Continuity for multi-agent development."
-          desc="Persistent project context, structured handoffs, and coordination across repositories."
+          desc="Persistent project context, structured handoffs, and coordination across repositories — published on npm and open-sourced under Renaissance-AI-Solutions."
           img="/projects/consistorium/graphic.png"
           alt="CONSISTORIUM title card: a round council table beneath a golden astrolabe emblem in a dark purple hall"
           href="https://github.com/Renaissance-AI-Solutions/consistorium"
@@ -198,67 +286,56 @@ export function EcosystemPage() {
           status="oss"
         />
 
-        <div style={{ height: 'var(--space-16)' }} />
-
-        {/* Launch / discovery — discovering tools */}
-        <ChapterHead n="III" title="Launch · Discovery" />
-        <article className="eco-card">
-          <Status s="soon" />
-          <div className="eco-card__typeplate eco-type--launch">
-            <span className="eco-card__typeplate-word eco-display">DISCOVERY</span>
-          </div>
-          <div className="eco-card__body">
-            <h3>Discovery Project</h3>
-            <p className="eco-card__tagline">
-              Discovery infrastructure for software built for other software.
-            </p>
-            <p className="eco-card__desc">
-              Register products once. Make them discoverable to agents looking for
-              capabilities.
-            </p>
-          </div>
-        </article>
-
-        <div style={{ height: 'var(--space-16)' }} />
-
-        {/* Cursus — operating it */}
-        <ChapterHead n="IV" title="Cursus" />
-        <article className="eco-card">
-          <Status s="soon" />
-          <div className="eco-card__typeplate eco-type--cursus">
-            <span className="eco-card__typeplate-word eco-display">CURSUS</span>
-          </div>
-          <div className="eco-card__body">
-            <h3>CURSUS</h3>
-            <p className="eco-card__tagline">Governance infrastructure for agentic organizations.</p>
-            <p className="eco-card__desc">
-              Append-only delegation ledger, fail-closed spend and transition gates, review
-              councils, and human approvals signed in the macOS Secure Enclave.
-            </p>
-          </div>
-        </article>
-
-        {/* More Projects Strip */}
-        <div className="eco-more-projects">
-          <div className="eco-more-projects__head">
-            <div>
-              <p className="eco-kicker">More Projects</p>
-              <h3>Across the Studio &amp; Open Source</h3>
+        {/* Compact 2-column grid for Cursus + More Projects */}
+        <div className="eco-compact-grid">
+          <article className="eco-compact-card" id="project-cursus">
+            <div className="eco-compact-card__top">
+              <span className="eco-mini-card__tag">Private Repo · Colosseum Submission</span>
+              <span className="eco-inline-status eco-status--soon">Governance</span>
             </div>
-            <Link to="/about#projects" className="eco-btn eco-btn--ghost">
+            <h3 className="eco-display">Cursus</h3>
+            <p className="eco-compact-card__tagline">
+              Governance infrastructure for agentic organizations.
+            </p>
+            <p className="eco-compact-card__desc">
+              Append-only delegation ledger, fail-closed spend and state-transition gates,
+              review councils, and human approvals signed in the macOS Secure Enclave.
+              Submitted to the Colosseum Crypto World&apos;s Fair with a verifiable Solana
+              devnet evidence pack.
+            </p>
+            <div className="eco-compact-card__tags" aria-label="Cursus technologies">
+              <span>Python</span>
+              <span>TypeScript</span>
+              <span>Solana</span>
+              <span>Secure Enclave</span>
+              <span>React</span>
+            </div>
+            <Link to="/about#projects" className="eco-compact-card__link">
+              View architecture details →
+            </Link>
+          </article>
+
+          <article className="eco-compact-card">
+            <div className="eco-compact-card__top">
+              <span className="eco-mini-card__tag">More Projects</span>
+              <span className="eco-inline-status eco-status--oss">Studio &amp; OSS</span>
+            </div>
+            <h3 className="eco-display">Across the Studio</h3>
+            <ul className="eco-more-list">
+              {MORE_PROJECTS.map((item) => (
+                <li key={item.name}>
+                  <div className="eco-more-list__head">
+                    <strong>{item.name}</strong>
+                    <span>{item.tag}</span>
+                  </div>
+                  <p>{item.blurb}</p>
+                </li>
+              ))}
+            </ul>
+            <Link to="/about#projects" className="eco-compact-card__link">
               Explore all 8 projects →
             </Link>
-          </div>
-
-          <div className="eco-more-projects__grid">
-            {MORE_PROJECTS.map((item) => (
-              <Link key={item.name} to="/about#projects" className="eco-mini-card">
-                <span className="eco-mini-card__tag">{item.tag}</span>
-                <h4>{item.name}</h4>
-                <p>{item.blurb}</p>
-              </Link>
-            ))}
-          </div>
+          </article>
         </div>
       </section>
 
@@ -304,7 +381,7 @@ export function EcosystemPage() {
         </div>
       </section>
 
-      {/* ---------- CONNECT & CHANNEL ---------- */}
+      {/* ---------- CONNECT & FOLLOW ---------- */}
       <section className="eco-connect" aria-labelledby="eco-connect-heading">
         <div className="eco-connect__inner">
           <div className="eco-connect__head">
@@ -338,51 +415,6 @@ export function EcosystemPage() {
               </a>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ---------- STUDIO ---------- */}
-      <section className="eco-studio" id="studio">
-        <div className="eco-studio__inner">
-          <div>
-            <p className="eco-kicker" style={{ marginBottom: '1rem' }}>
-              The Studio
-            </p>
-            <h2
-              className="eco-display"
-              style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', marginBottom: '1.5rem' }}
-            >
-              Renaissance AI Solutions
-            </h2>
-            <p>
-              The studio operates a live AI automation &amp; education company:{' '}
-              <strong>custom software</strong>, <strong>n8n automation</strong>,{' '}
-              <strong>Voice AI</strong>, <strong>HIPAA-ready local LLMs</strong> on Apple
-              Silicon, and <strong>hands-on AI workshops</strong> for local businesses.
-            </p>
-            <p>
-              Client work and local partnerships fund the research. The projects above are
-              where it goes.
-            </p>
-            <div className="eco-cta-row">
-              <Link to="/solutions" className="eco-btn eco-btn--solid">
-                Explore Solutions →
-              </Link>
-              <Link to="/local" className="eco-btn eco-btn--ghost">
-                Mississippi Local Business →
-              </Link>
-              <Link to="/classes" className="eco-btn eco-btn--ghost">
-                AI Workshops →
-              </Link>
-            </div>
-          </div>
-          <ul className="eco-factlist">
-            <li><span className="k">Custom Software</span> Built end-to-end, from spec to production.</li>
-            <li><span className="k">n8n Automation</span> Workflows that remove humans from the loop safely.</li>
-            <li><span className="k">Voice AI</span> Agents that answer, qualify, and route calls.</li>
-            <li><span className="k">Local LLMs</span> HIPAA-ready inference on Apple Silicon.</li>
-            <li><span className="k">AI Workshops</span> Practical classes for owners, clinics, and teams.</li>
-          </ul>
         </div>
       </section>
     </main>

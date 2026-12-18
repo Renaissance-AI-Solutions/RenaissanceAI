@@ -7,7 +7,6 @@ import { SolutionsPage } from './pages/SolutionsPage';
 import { LocalPage } from './pages/LocalPage';
 import { PricingPage } from './pages/PricingPage';
 import { AboutPage } from './pages/AboutPage';
-import { ClassesPage } from './pages/ClassesPage';
 import { ResumePage } from './pages/ResumePage';
 
 function ScrollToTop() {
@@ -48,7 +47,6 @@ function App() {
         <Route path="/solutions" element={<SolutionsPage />} />
         <Route path="/local" element={<LocalPage />} />
         <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/classes" element={<ClassesPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/resume" element={<ResumePage />} />
       </Routes>

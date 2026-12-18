@@ -137,7 +137,7 @@ button {
 }
 
 :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-primary-light);
+  outline: 2px solid #ecd39c;
   outline-offset: 3px;
 }
 
@@ -167,9 +167,9 @@ input, select, textarea {
   z-index: 2000;
   padding: 0.65rem 1.1rem;
   border-radius: var(--radius-md);
-  background: var(--color-bg-deep);
-  color: var(--color-text-white);
-  border: 2px solid var(--color-primary-light);
+  background: #0b0906;
+  color: #ede4d3;
+  border: 2px solid #ecd39c;
   font-size: var(--text-sm);
   font-weight: 600;
   box-shadow: var(--shadow-lg);
