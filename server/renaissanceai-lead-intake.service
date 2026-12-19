@@ -1,0 +1,18 @@
+[Unit]
+Description=Renaissance AI Solutions website lead-intake handler (loopback only; Caddy is the way in)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/belisarius-records.env
+EnvironmentFile=-/etc/renaissanceai-lead-intake.env
+ExecStart=/usr/bin/python3 -u /opt/renaissanceai-lead-intake/lead_intake.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
