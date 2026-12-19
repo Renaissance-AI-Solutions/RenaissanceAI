@@ -251,8 +251,8 @@ export const PROJECTS: ProjectItem[] = [
     id: 'cursus',
     name: 'Cursus',
     category: 'Agent Governance & Secure Approvals',
-    status: 'private',
-    statusLabel: "Private Repo · World's Fair",
+    status: 'live',
+    statusLabel: 'Live · cursus.build',
     tagline: 'Governance infrastructure for organizations that employ AI agents.',
     description:
       'An append-only delegation ledger, fail-closed spend and transition gates, work graphs authored by an orchestrating agent, review councils, and human approvals signed in the macOS Secure Enclave.',
@@ -265,8 +265,10 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Cursus marble-gold Roman aqueduct emblem inside a bronze medallion on dark marble.',
     wordmark: '/projects/cursus/wordmark.png',
     wordmarkAlt: 'Cursus bronze Roman-column wordmark',
-    note: 'Private repository',
-    links: [],
+    note: "Colosseum Crypto World's Fair submission",
+    links: [
+      { label: 'Live (cursus.build)', href: 'https://cursus.build', external: true },
+    ],
   },
   {
     id: 'deepinvestigate',
@@ -402,6 +404,8 @@ export const CREDENTIALS: CredentialItem[] = [
     subtitle: 'Cursus Submission',
     detail:
       'Submitted governance infrastructure for agentic organizations with a verifiable Solana devnet evidence pack.',
+    href: 'https://cursus.build',
+    linkLabel: 'Visit cursus.build',
   },
   {
     id: 'paxel',
@@ -430,7 +434,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     bullets: [
       'Built and operate Corpus (corpuslaw.us), a production AI legal-research and company-formation platform: 3.48M+ provisions across 726 US jurisdictions, served to AI agents through a hosted MCP server with metered API keys and paid plans.',
       'Run a multi-agent engineering operation as the sole engineer: Claude Code, Codex, Devin and Hermes agents working in isolated git worktrees under spec-first plans, independent cross-model review, local CI gates and a machine-wide build lock; wrote the rules and tooling that keep the fleet from colliding. Up to 29 concurrent agent sessions; 1,285 sessions, 1,681 hours and 2,543 commits directing agents in 2026 (YC Paxel report).',
-      "Designed Cursus, governance infrastructure for organizations that employ AI agents: an append-only delegation ledger, fail-closed spend and transition gates, work graphs authored by an orchestrating agent, review councils, and human approvals signed in the macOS Secure Enclave; submitted to the Colosseum Crypto World's Fair with a verifiable Solana devnet evidence pack.",
+      "Designed Cursus (cursus.build), governance infrastructure for organizations that employ AI agents: an append-only delegation ledger, fail-closed spend and transition gates, work graphs authored by an orchestrating agent, review councils, and human approvals signed in the macOS Secure Enclave; submitted to the Colosseum Crypto World's Fair with a verifiable Solana devnet evidence pack.",
       'Designed, built and deployed a Clay → n8n → Instantly → GoHighLevel lead-generation pipeline for a regenerative-medicine client: 8,400+ businesses through a ~23-step enrichment and verification waterfall, more than doubling cold open rates (31% → 65%), plus an LLM reply agent that classifies intent, books timezone-aware meetings and logs every decision to a QC audit.',
       'Built RenaissanceCRM, a multi-tenant FastAPI/React CRM where autonomous prospecting agents research businesses, generate demo sites and queue outreach behind human approval gates, with a Vapi voice agent and HMAC-verified webhooks.',
       'Run The AI Renaissance YouTube channel on an agent-driven video pipeline with automated visual QA gates.',

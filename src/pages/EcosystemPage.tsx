@@ -392,7 +392,7 @@ export function EcosystemPage() {
           <div className="eco-cursus-card__content">
             <div className="eco-cursus-card__top">
               <span className="eco-mini-card__tag">Colosseum Crypto World&apos;s Fair</span>
-              <span className="eco-inline-status eco-status--soon">Private Repo · World&apos;s Fair</span>
+              <span className="eco-inline-status eco-status--live">Live · cursus.build</span>
             </div>
             <h3 className="sr-only">Cursus</h3>
             <div className="eco-cursus-card__wordmark">
@@ -419,6 +419,14 @@ export function EcosystemPage() {
               <span>React</span>
             </div>
             <div className="eco-cursus-card__foot">
+              <a
+                href="https://cursus.build"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eco-btn eco-btn--solid"
+              >
+                Visit cursus.build ↗
+              </a>
               <Link to="/about#projects" className="eco-compact-card__link">
                 View architecture details →
               </Link>

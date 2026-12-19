@@ -587,7 +587,11 @@
 }
 
 .eco-cursus-card__foot {
-  padding-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.35rem;
+  padding-top: 0.45rem;
 }
 
 /* ---------- compact 3-col More Projects strip ---------- */

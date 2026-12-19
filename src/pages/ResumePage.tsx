@@ -65,6 +65,11 @@ export function ResumePage() {
                 </a>
               </li>
               <li>
+                <a href="https://cursus.build" target="_blank" rel="noopener noreferrer">
+                  cursus.build
+                </a>
+              </li>
+              <li>
                 <a href={OWNER.emailHref}>{OWNER.email}</a>
               </li>
               {SOCIALS.filter((s) => s.id !== 'email').map((s) => (

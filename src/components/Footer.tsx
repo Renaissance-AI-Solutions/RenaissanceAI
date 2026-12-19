@@ -73,6 +73,15 @@ export const Footer = () => {
               </li>
               <li>
                 <a
+                  href="https://cursus.build"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Cursus ↗
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://github.com/Renaissance-AI-Solutions/DeepInvestigate"
                   target="_blank"
                   rel="noopener noreferrer"
