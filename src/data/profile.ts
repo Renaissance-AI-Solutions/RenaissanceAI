@@ -293,6 +293,49 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    id: 'canyon-crossing',
+    name: 'Canyon Crossing',
+    category: 'Engineering Test for AI Models',
+    status: 'oss',
+    statusLabel: 'Open Source · MIT',
+    tagline: 'One robot, one canyon, $10,000 in parts, two attempts.',
+    description:
+      'An engineering test that any AI model can take. It reads a page of rules and prices, works out the physics without a simulator, and sends one design for the test to fly. Playable in the browser.',
+    highlights: [
+      'Deterministic simulator: the same design always gives the same flight and score',
+      'Playable offline in one HTML file, with a runner that puts real models through both rounds',
+      'First contest played by Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon, Grok 4.7 and Qwen 4 Max',
+    ],
+    tech: ['JavaScript', 'Three.js', 'Python', 'Node.js'],
+    image: '/media/builds/canyon-crossing.jpg',
+    imageAlt: 'A robot on a winged cart with a ring-shaped fan flies past a waterfall in a red canyon.',
+    links: [
+      { label: 'Play the test', href: '/play/canyon-crossing/', external: false },
+      { label: 'GitHub', href: 'https://github.com/Renaissance-AI-Solutions/canyon-crossing', external: true },
+    ],
+  },
+  {
+    id: 'parkbench',
+    name: 'ParkBench',
+    category: 'Business Simulation for AI Models',
+    status: 'oss',
+    statusLabel: 'Open Source · MIT',
+    tagline: 'Five AIs, $200 million each, twenty seasons of rival theme parks.',
+    description:
+      'A theme-park benchmark. Each AI writes its rides as code, sets prices, hires staff, borrows from the bank and competes for the same visitors. The park worth the most at the end wins.',
+    highlights: [
+      'Every ride is code written by the competing model',
+      'Engine, contest runner and 3D viewer are public, with the parks from the first contest',
+    ],
+    tech: ['JavaScript', 'Three.js', 'Simulation'],
+    image: '/media/builds/video-parkbench.jpg',
+    imageAlt: 'Five robots, each with the emblem of an AI model, ride a roller coaster above a theme park.',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Renaissance-AI-Solutions/parkbench', external: true },
+      { label: 'Watch the film', href: 'https://www.youtube.com/watch?v=LT6Cq8C2dYo', external: true },
+    ],
+  },
+  {
     id: 'sentinelfoia',
     name: 'SentinelFOIA',
     category: 'Civic & Public Records Automation',
@@ -329,21 +372,23 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'ai-renaissance-channel',
     name: 'The AI Renaissance Channel',
-    category: 'Media & Agentic Video Pipeline',
+    category: 'AI Contests & Agentic Video Pipeline',
     status: 'active',
     statusLabel: 'Active · YouTube',
-    tagline: 'AI builds, agent demos, and technical explainers produced on an automated QA pipeline.',
+    tagline: 'Rival AI models build machines, run businesses and play games against each other.',
     description:
-      'YouTube channel and media lab showcasing real multi-agent builds, local LLM workflows, and technical explainers, produced on an agent-driven video pipeline with automated visual QA gates.',
+      'YouTube channel where Claude, GPT, Gemini, Grok and Qwen take on the same engineering and strategy challenges, alongside local LLM tests and playable games. Produced on an agent-driven video pipeline with automated visual QA gates.',
     highlights: [
+      'Contests in physics simulations, from walking creatures to planes, cars and rescue machines',
+      '“Creatures That Learn to Walk” passed 40,000 views in its first three days',
       'Agent-driven video production with automated visual QA checks',
-      'Covers real shipping builds, developer tools, and practical AI systems',
     ],
-    tech: ['HyperFrames', 'FFmpeg', 'TTS / Kokoro', 'Visual QA Gates'],
+    tech: ['Blender', 'Three.js', 'MuJoCo', 'HyperFrames', 'FFmpeg', 'Visual QA Gates'],
     image: '/projects/the-ai-renaissance/lockup.png',
     imageAlt: 'The AI Renaissance official lockup: marble bust, classical arch, and gold wordmark reading Intelligence in service of civilization.',
     links: [
       { label: 'YouTube (@TheAIRenaissance)', href: 'https://www.youtube.com/@TheAIRenaissance', external: true },
+      { label: 'Contests and previews', href: '/builds/', external: false },
       { label: 'X (@AnAIRenaissance)', href: 'https://x.com/AnAIRenaissance', external: true },
     ],
   },

@@ -275,6 +275,13 @@
   height: var(--space-10);
 }
 
+/* ---------- engineering contests ---------- */
+.eco-builds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
 /* ---------- visual chapter cards ---------- */
 .eco-card {
   position: relative;
@@ -1098,6 +1105,7 @@
     padding-right: var(--space-5);
   }
 
+  .eco-builds-grid,
   .eco-compact-grid,
   .eco-showcase-grid {
     grid-template-columns: 1fr;

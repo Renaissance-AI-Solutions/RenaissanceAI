@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ARCADE_INDEX_URL, OWNER, SOCIALS } from '../data/profile';
+import { CANYON_REPO_URL } from '../data/builds';
+import { ARCADE_INDEX_URL, OWNER, PROJECTS, SOCIALS } from '../data/profile';
 import { SocialIcon } from './SocialIcons';
 import './Footer.css';
 
@@ -39,6 +40,7 @@ export const Footer = () => {
               <li><Link to="/solutions">Solutions</Link></li>
               <li><Link to="/local">Local Business</Link></li>
               <li><Link to="/pricing">Pricing</Link></li>
+              <li><Link to="/builds/">Builds</Link></li>
               <li><Link to="/about">About &amp; Projects</Link></li>
               <li><a href={ARCADE_INDEX_URL}>The Arcade</a></li>
               <li><Link to="/resume">Resume</Link></li>
@@ -90,7 +92,12 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <Link to="/about#projects">All 9 projects →</Link>
+                <a href={CANYON_REPO_URL} target="_blank" rel="noopener noreferrer">
+                  Canyon Crossing ↗
+                </a>
+              </li>
+              <li>
+                <Link to="/about#projects">All {PROJECTS.length} projects →</Link>
               </li>
             </ul>
           </div>

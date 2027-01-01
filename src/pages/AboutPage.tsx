@@ -124,8 +124,9 @@ export function AboutPage() {
             <span className="about-badge">Portfolio &amp; Infrastructure</span>
             <h2 id="projects-heading">Projects Built Under The AI Renaissance</h2>
             <p className="about-section-sub">
-              9 projects spanning production platforms, open-source developer tools, governance
-              infrastructure, and internal systems — built and operated directly.
+              {PROJECTS.length} projects spanning production platforms, open-source developer tools,
+              engineering tests for AI models, governance infrastructure, and internal systems — built
+              and operated directly.
             </p>
           </div>
 

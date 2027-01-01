@@ -4,8 +4,11 @@ import {
   ARCADE_INDEX_URL,
   GAMES,
   OWNER,
+  PROJECTS,
   SOCIALS,
 } from '../data/profile';
+import { CANYON_PLAY_URL, PREVIEWS } from '../data/builds';
+import { PreviewCard } from '../components/PreviewCard';
 import { SocialIcon } from '../components/SocialIcons';
 import { usePageMeta } from '../hooks/usePageMeta';
 import './EcosystemPage.css';
@@ -245,6 +248,36 @@ export function EcosystemPage() {
         </div>
       </section>
 
+      {/* ---------- ENGINEERING CONTESTS ---------- */}
+      <section className="eco-projects" id="builds" aria-labelledby="eco-builds-heading">
+        <div className="eco-projects__intro">
+          <div>
+            <p className="eco-kicker">New on the channel</p>
+            <h2 id="eco-builds-heading" className="eco-display">
+              AI Models Build. Physics Decides.
+            </h2>
+            <p className="eco-studio__sub">
+              Claude, GPT, Gemini, Grok and Qwen design machines for the same challenge, and a
+              simulation shows whose works. Play the open-source canyon test yourself, or preview
+              the next films.
+            </p>
+          </div>
+          <div className="eco-cta-row eco-cta-row--compact">
+            <a href={CANYON_PLAY_URL} className="eco-btn eco-btn--solid">
+              Play Canyon Crossing →
+            </a>
+            <Link to="/builds/" className="eco-btn eco-btn--ghost">
+              See All Builds →
+            </Link>
+          </div>
+        </div>
+        <div className="eco-builds-grid">
+          {PREVIEWS.slice(0, 3).map((item) => (
+            <PreviewCard key={item.id} item={item} />
+          ))}
+        </div>
+      </section>
+
       {/* ---------- FEATURED PROJECTS ---------- */}
       <section className="eco-projects" id="projects" aria-labelledby="eco-projects-heading">
         <div className="eco-projects__intro">
@@ -255,7 +288,7 @@ export function EcosystemPage() {
             </h2>
           </div>
           <Link to="/about#projects" className="eco-btn eco-btn--ghost">
-            Explore all 9 projects →
+            Explore all {PROJECTS.length} projects →
           </Link>
         </div>
 
@@ -444,7 +477,7 @@ export function EcosystemPage() {
               </h3>
             </div>
             <Link to="/about#projects" className="eco-compact-card__link">
-              Explore all 9 projects →
+              Explore all {PROJECTS.length} projects →
             </Link>
           </div>
           <div className="eco-more-grid">
