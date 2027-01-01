@@ -11,8 +11,11 @@ interface NavRouteItem {
 const NAV_ROUTES: NavRouteItem[] = [
   { label: 'Home', to: '/' },
   { label: 'Solutions', to: '/solutions' },
+  { label: 'Builds', to: '/builds' },
   { label: 'About', to: '/about' },
 ];
+
+const withoutTrailingSlash = (path: string) => path.replace(/(.)\/$/, '$1');
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -81,7 +84,7 @@ export const Navbar = () => {
             className={`navbar__links ${mobileOpen ? 'navbar__links--open' : ''}`}
           >
             {NAV_ROUTES.map((item) => {
-              const isActive = location.pathname === item.to;
+              const isActive = withoutTrailingSlash(location.pathname) === item.to;
               return (
                 <li key={item.to}>
                   <Link
