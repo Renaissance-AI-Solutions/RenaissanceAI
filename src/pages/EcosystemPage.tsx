@@ -266,7 +266,7 @@ export function EcosystemPage() {
             <a href={CANYON_PLAY_URL} className="eco-btn eco-btn--solid">
               Play Canyon Crossing →
             </a>
-            <Link to="/builds/" className="eco-btn eco-btn--ghost">
+            <Link to="/builds" className="eco-btn eco-btn--ghost">
               See All Builds →
             </Link>
           </div>

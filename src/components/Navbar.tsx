@@ -11,7 +11,7 @@ interface NavRouteItem {
 const NAV_ROUTES: NavRouteItem[] = [
   { label: 'Home', to: '/' },
   { label: 'Solutions', to: '/solutions' },
-  { label: 'Builds', to: '/builds/' },
+  { label: 'Builds', to: '/builds' },
   { label: 'About', to: '/about' },
 ];
 
@@ -84,8 +84,7 @@ export const Navbar = () => {
             className={`navbar__links ${mobileOpen ? 'navbar__links--open' : ''}`}
           >
             {NAV_ROUTES.map((item) => {
-              const isActive =
-                withoutTrailingSlash(location.pathname) === withoutTrailingSlash(item.to);
+              const isActive = withoutTrailingSlash(location.pathname) === item.to;
               return (
                 <li key={item.to}>
                   <Link

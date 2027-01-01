@@ -310,7 +310,7 @@ export const PROJECTS: ProjectItem[] = [
     image: '/media/builds/canyon-crossing.jpg',
     imageAlt: 'A robot on a winged cart with a ring-shaped fan flies past a waterfall in a red canyon.',
     links: [
-      { label: 'Play the test', href: '/play/canyon-crossing/', external: false },
+      { label: 'Play the test', href: '/play/canyon-crossing/index.html', external: false },
       { label: 'GitHub', href: 'https://github.com/Renaissance-AI-Solutions/canyon-crossing', external: true },
     ],
   },
@@ -388,7 +388,7 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'The AI Renaissance official lockup: marble bust, classical arch, and gold wordmark reading Intelligence in service of civilization.',
     links: [
       { label: 'YouTube (@TheAIRenaissance)', href: 'https://www.youtube.com/@TheAIRenaissance', external: true },
-      { label: 'Contests and previews', href: '/builds/', external: false },
+      { label: 'Contests and previews', href: '/builds', external: false },
       { label: 'X (@AnAIRenaissance)', href: 'https://x.com/AnAIRenaissance', external: true },
     ],
   },

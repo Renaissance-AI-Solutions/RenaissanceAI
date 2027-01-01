@@ -1,6 +1,7 @@
 /* Everything shown on /builds. Results of films that are not out yet stay off this page. */
 
-export const CANYON_PLAY_URL = '/play/canyon-crossing/';
+/* The server only finds a page in a folder by its full name, as with /games/index.html. */
+export const CANYON_PLAY_URL = '/play/canyon-crossing/index.html';
 export const CANYON_REPO_URL = 'https://github.com/Renaissance-AI-Solutions/canyon-crossing';
 export const PARKBENCH_REPO_URL = 'https://github.com/Renaissance-AI-Solutions/parkbench';
 export const CHANNEL_URL = 'https://www.youtube.com/@TheAIRenaissance';

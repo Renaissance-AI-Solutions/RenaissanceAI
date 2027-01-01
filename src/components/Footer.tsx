@@ -40,7 +40,7 @@ export const Footer = () => {
               <li><Link to="/solutions">Solutions</Link></li>
               <li><Link to="/local">Local Business</Link></li>
               <li><Link to="/pricing">Pricing</Link></li>
-              <li><Link to="/builds/">Builds</Link></li>
+              <li><Link to="/builds">Builds</Link></li>
               <li><Link to="/about">About &amp; Projects</Link></li>
               <li><a href={ARCADE_INDEX_URL}>The Arcade</a></li>
               <li><Link to="/resume">Resume</Link></li>
