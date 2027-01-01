@@ -1,4 +1,4 @@
-import { PreviewCard } from '../components/PreviewCard';
+import { ProjectProfile } from '../components/ProjectProfile';
 import {
   BUILDS_META,
   CANYON_PLAY_URL,
@@ -120,32 +120,46 @@ export function BuildsPage() {
         </ul>
       </section>
 
-      {/* ---------- PREVIEWS ---------- */}
-      <section className="builds-section" id="coming" aria-labelledby="builds-coming-heading">
+      {/* ---------- THE PROJECTS ---------- */}
+      <section className="builds-section" id="projects" aria-labelledby="builds-projects-heading">
         <div className="builds-section__head">
-          <h2 id="builds-coming-heading" className="eco-display">
-            Coming to the channel
+          <h2 id="builds-projects-heading" className="eco-display">
+            The engineering projects
           </h2>
           <p>
-            These contests have already been played. The results stay secret until each film is out.
+            Planes, cars, warehouses and river machines, all designed by AI models. Choose a small
+            picture to see it large. If a film is not out yet, its result stays secret.
           </p>
         </div>
-        <div className="builds-previews">
-          {PREVIEWS.map((item) => (
-            <PreviewCard key={item.id} item={item} />
-          ))}
-        </div>
+        {PREVIEWS.map((item) => (
+          <ProjectProfile key={item.id} item={item} />
+        ))}
+      </section>
 
+      <section className="builds-section" id="workshop" aria-labelledby="builds-workshop-heading">
+        <div className="builds-section__head">
+          <h2 id="builds-workshop-heading" className="eco-display">
+            In the works
+          </h2>
+          <p>
+            Five more contests without a film so far. The pictures show our own practice versions,
+            not what the AIs designed.
+          </p>
+        </div>
         <div className="builds-workshop">
-          <h3>Still being built</h3>
-          <dl>
-            {IN_THE_WORKSHOP.map((item) => (
-              <div key={item.title}>
-                <dt>{item.title}</dt>
-                <dd>{item.challenge}</dd>
-              </div>
-            ))}
-          </dl>
+          {IN_THE_WORKSHOP.map((item) => (
+            <article key={item.title}>
+              <img
+                src={`/media/builds/gallery/${item.picture}.jpg`}
+                alt={item.alt}
+                width={1280}
+                height={720}
+                loading="lazy"
+              />
+              <h3>{item.title}</h3>
+              <p>{item.challenge}</p>
+            </article>
+          ))}
         </div>
       </section>
 

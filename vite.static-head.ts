@@ -93,7 +93,7 @@ const CONTESTS = [
   `<p>${CONTESTANTS.map((c) => escape(`${c.model} (${c.maker})`)).join(', ')} each design machines for the same challenge. A simulation decides who wins.</p>`,
   `<p>${link(CANYON_PLAY_URL, 'Play Canyon Crossing, the open-source test')} or ${link(CANYON_REPO_URL, 'read its code on GitHub')}.</p>`,
   `<h3>Coming to the channel</h3>`,
-  list(PREVIEWS.map((item) => `<strong>${escape(item.title)}.</strong> ${escape(`${item.challenge} ${item.detail}`)}`)),
+  list(PREVIEWS.map((item) => `<strong>${escape(item.title)}.</strong> ${escape(`${item.challenge} ${item.detail} ${item.facts.map((fact) => `${fact.label}: ${fact.text}`).join(' ')}`)}`)),
   `<h3>Still being built</h3>`,
   list(IN_THE_WORKSHOP.map((item) => `<strong>${escape(item.title)}.</strong> ${escape(item.challenge)}`)),
   `<h3>On YouTube now</h3>`,

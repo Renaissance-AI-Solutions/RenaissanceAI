@@ -258,8 +258,8 @@ export function EcosystemPage() {
             </h2>
             <p className="eco-studio__sub">
               Claude, GPT, Gemini, Grok and Qwen design machines for the same challenge, and a
-              simulation shows whose works. Play the open-source canyon test yourself, or preview
-              the next films.
+              simulation shows whose works. Look at the planes, the cars and the warehouses they
+              built, or play the open-source canyon test yourself.
             </p>
           </div>
           <div className="eco-cta-row eco-cta-row--compact">

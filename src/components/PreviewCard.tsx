@@ -4,7 +4,7 @@ import './PreviewCard.css';
 
 /* Plays a silent clip while it is on screen. The reader can pause it, and
    nothing plays by itself for people who ask for less motion. */
-function PreviewClip({ item }: { item: PreviewItem }) {
+export function PreviewClip({ item }: { item: PreviewItem }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const pausedByReader = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -95,6 +95,11 @@ export function PreviewCard({ item }: { item: PreviewItem }) {
         </div>
         <p className="preview-card__challenge">{item.challenge}</p>
         <p className="preview-card__detail">{item.detail}</p>
+        {item.watch && (
+          <a className="preview-card__watch" href={item.watch} target="_blank" rel="noopener noreferrer">
+            Watch on YouTube
+          </a>
+        )}
       </div>
     </article>
   );
