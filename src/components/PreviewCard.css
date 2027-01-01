@@ -84,3 +84,9 @@
   line-height: 1.62;
   color: var(--parchment-dim);
 }
+
+.preview-card__watch {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
